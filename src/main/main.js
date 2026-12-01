@@ -240,8 +240,8 @@ function createWindow(sessionId) {
           ...(isWindows
             ? {
                 titleBarOverlay: {
-                  color: "#161b25",
-                  symbolColor: "#f8fafc",
+                  color: "#211c19",
+                  symbolColor: "#f7f1eb",
                   height: 38,
                 },
               }

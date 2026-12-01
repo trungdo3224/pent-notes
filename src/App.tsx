@@ -22,10 +22,17 @@ import {
 } from "./lib/codemirror/imageWidget";
 import { applyFontSettings } from "./lib/fontSettings";
 import {
+  findShortcutAction,
+  readShortcutEvent,
+  SHORTCUT_STORAGE_KEY,
+  type ShortcutAction,
+} from "./lib/shortcuts";
+import {
   DEFAULT_RIGHT_SIDEBAR_WIDTH,
   DEFAULT_SIDEBAR_WIDTH,
   useNotesStore,
 } from "./store/useNotesStore";
+import { useShortcutPreferences } from "./store/useShortcutPreferences";
 import { applyTheme } from "./themes";
 
 export const App: React.FC = () => {
@@ -143,38 +150,52 @@ export const App: React.FC = () => {
     stopDraggingRightSidebar,
   );
 
-  // Global keyboard shortcuts: Ctrl+K for search, Ctrl+\ for sidebar, Ctrl+] for catalog, Ctrl+Shift+\ for navbar
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!(e.ctrlKey || e.metaKey)) return;
-
-      if (e.key.toLowerCase() === "k") {
-        e.preventDefault();
+    const actions: Partial<Record<ShortcutAction, () => void>> = {
+      search: () => {
         setSearchInitialQuery("");
         setIsSearchOpen((prev) => !prev);
-      } else if (e.shiftKey && e.key === "\\") {
-        e.preventDefault();
-        toggleNavbar();
-      } else if (e.key === "\\") {
-        e.preventDefault();
-        toggleSidebar();
-      } else if (e.key === "]" || e.key === "}") {
-        e.preventDefault();
-        toggleRightSidebar();
-      } else if (e.key === ",") {
-        e.preventDefault();
-        openSettingsModal();
-      } else if (
-        !e.shiftKey &&
-        e.key.toLowerCase() === "n" &&
-        selectedFolderId
+      },
+      settings: () => openSettingsModal(),
+      explorer: toggleSidebar,
+      catalog: toggleRightSidebar,
+      navbar: toggleNavbar,
+      newNote: selectedFolderId ? () => void createNote(null) : undefined,
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const target = event.target;
+      if (
+        event.defaultPrevented ||
+        (target instanceof Element && target.closest("[data-shortcut-capture]"))
       ) {
-        e.preventDefault();
-        void createNote(null);
+        return;
+      }
+
+      const binding = readShortcutEvent(event);
+      if (!binding) return;
+      const { overrides } = useShortcutPreferences.getState();
+      const action = findShortcutAction(binding, overrides);
+      const runAction = action && actions[action];
+      if (!runAction) return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      if (!event.repeat) runAction();
+    };
+
+    const handleStorageChange = (event: StorageEvent) => {
+      if (event.key === SHORTCUT_STORAGE_KEY) {
+        useShortcutPreferences.getState().reload();
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("storage", handleStorageChange);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("storage", handleStorageChange);
+    };
   }, [
     toggleSidebar,
     toggleNavbar,

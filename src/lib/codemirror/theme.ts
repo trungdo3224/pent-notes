@@ -78,7 +78,7 @@ export const editorTheme = EditorView.theme({
     caretColor: "var(--caret)",
     color: "var(--text-primary)",
   },
-  ".cm-focused": {
+  "&.cm-focused": {
     outline: "none",
   },
   ".cm-line": {
@@ -105,26 +105,26 @@ export const editorTheme = EditorView.theme({
 
   /* Headings */
   ".cm-heading": {
-    fontWeight: "700",
+    fontWeight: "650",
     color: "var(--text-primary)",
-    letterSpacing: "-0.02em",
+    letterSpacing: "-0.015em",
   },
   ".cm-h1": {
-    fontSize: "1.75em",
-    lineHeight: "1.3",
+    fontSize: "1.65em",
+    lineHeight: "1.35",
     color: "var(--text-primary)",
     paddingTop: "6px",
     paddingBottom: "4px",
   },
   ".cm-h2": {
-    fontSize: "1.38em",
-    lineHeight: "1.35",
+    fontSize: "1.4em",
+    lineHeight: "1.4",
     color: "var(--text-primary)",
     paddingTop: "8px",
     paddingBottom: "3px",
   },
   ".cm-h3": {
-    fontSize: "1.15em",
+    fontSize: "1.2em",
     lineHeight: "1.4",
     color: "var(--text-primary)",
     paddingTop: "4px",
@@ -167,8 +167,9 @@ export const editorTheme = EditorView.theme({
     fontWeight: "500",
   },
   ".cm-link": {
-    color: "var(--forest)",
+    color: "var(--link-highlight)",
     textDecoration: "underline",
+    textUnderlineOffset: "0.15em",
     cursor: "pointer",
   },
   ".cm-blockquote": {
@@ -229,16 +230,16 @@ export const editorTheme = EditorView.theme({
   ".cm-codeblock-first": {
     position: "relative",
     borderTop: "1px solid var(--code-border, var(--border-subtle))",
-    borderTopLeftRadius: "6px",
-    borderTopRightRadius: "6px",
+    borderTopLeftRadius: "8px",
+    borderTopRightRadius: "8px",
     paddingTop: "8px !important",
     paddingRight: "72px !important",
     margin: "0 !important",
   },
   ".cm-codeblock-last": {
     borderBottom: "1px solid var(--code-border, var(--border-subtle))",
-    borderBottomLeftRadius: "6px",
-    borderBottomRightRadius: "6px",
+    borderBottomLeftRadius: "8px",
+    borderBottomRightRadius: "8px",
     paddingBottom: "8px !important",
     margin: "0 !important",
   },

@@ -1,8 +1,5 @@
 :root {
   --glow: color-mix(in srgb, var(--forest) 18%, transparent);
-  --secondary-glow: color-mix(in srgb, var(--secondary) 13%, transparent);
-  --grid: color-mix(in srgb, var(--forest) 7%, transparent);
-  --noise-layer: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
 
   --bg-navbar: var(--paper);
   --bg-tab: var(--surface);
@@ -24,7 +21,7 @@
   --text-primary: var(--heading);
   --text-secondary: var(--text);
   --text-muted: var(--muted);
-  --text-faint: color-mix(in srgb, var(--muted) 72%, transparent);
+  --text-faint: color-mix(in srgb, var(--muted) 92%, transparent);
 
   --danger: #eb6b6b;
 
@@ -117,6 +114,13 @@ textarea {
   font-family: inherit;
 }
 
+button:focus-visible,
+a:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--border-selected);
+  outline-offset: -2px;
+}
+
 /* App Shell */
 .app-shell {
   display: flex;
@@ -124,37 +128,16 @@ textarea {
   height: 100vh;
   overflow: hidden;
   background-color: var(--paper);
-  background-image:
-    radial-gradient(ellipse at 85% 0%, var(--secondary-glow), transparent 45%),
-    radial-gradient(ellipse at 15% 0%, var(--glow), transparent 50%);
-  background-attachment: fixed;
   position: relative;
 }
 
 /* Top Navigation Bar */
 .navbar {
   flex-shrink: 0;
-  background-color: color-mix(in srgb, var(--bg-navbar) 94%, transparent);
-  border-bottom: 1px solid var(--border-tab-hover);
+  background-color: var(--bg-navbar);
+  border-bottom: 1px solid var(--border-subtle);
   user-select: none;
   position: relative;
-}
-
-.navbar::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--forest),
-    var(--secondary),
-    transparent 90%
-  );
-  opacity: 0.75;
-  pointer-events: none;
 }
 
 /* Electron Frameless Window / Title Bar Overlay Integration */
@@ -232,31 +215,26 @@ textarea {
   border: 1px solid var(--border-tab);
   background-color: var(--bg-tab);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
   cursor: pointer;
-  transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .navbar-icon-btn:hover {
   background-color: var(--bg-tab-hover);
   border-color: var(--border-tab-hover);
   color: var(--ink);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-  transform: translateY(-1px);
 }
 
 .navbar-icon-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  background-color: var(--bg-tab-selected);
 }
 
 .navbar-icon-btn.is-active {
   background-color: var(--bg-tab-selected);
-  border-color: var(--forest);
+  border-color: var(--border-tab-hover);
   color: var(--forest);
-  box-shadow:
-    0 0 10px var(--glow),
-    0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .navbar-icon-btn.is-compact {
@@ -274,10 +252,6 @@ textarea {
 .navbar-icon-btn.is-highlight:hover {
   background-color: color-mix(in srgb, var(--forest) 18%, transparent);
   border-color: var(--forest);
-  box-shadow:
-    0 0 10px var(--glow),
-    0 2px 6px rgba(0, 0, 0, 0.22);
-  transform: translateY(-1px);
 }
 
 /* Slim / Collapsed Navbar Mode (keeps slim tabs visible) */
@@ -360,19 +334,12 @@ textarea {
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-tab);
   position: relative;
-  background-color: color-mix(in srgb, var(--paper) 92%, var(--sidebar));
-  background-image:
-    radial-gradient(ellipse at 50% 0%, var(--glow), transparent 75%),
-    var(--noise-layer);
-  background-size:
-    100% 100%,
-    160px 160px;
+  background-color: var(--bg-navbar);
 }
 
 .navbar-tabs.is-slim {
   padding: 5px 14px;
   border-top: none;
-  background-image: none;
 }
 
 .navbar-tabs-scroll {
@@ -389,26 +356,17 @@ textarea {
   height: 56px;
   padding: 8px 11px;
   border-radius: 9px;
-  background-color: var(--bg-tab);
-  background-image:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--forest) 4%, transparent),
-      transparent 75%
-    ),
-    var(--noise-layer);
-  background-size:
-    100% 100%,
-    160px 160px;
-  border: 1px solid var(--border-tab);
+  background-color: var(--bg-explorer);
+  border: 1px solid transparent;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
   cursor: pointer;
   position: relative;
-  transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
-  backdrop-filter: blur(8px);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 /* Slim single-line folder tab when top navbar is collapsed */
@@ -563,19 +521,8 @@ textarea {
   padding: 0 11px;
   border-radius: 9px;
   white-space: nowrap;
-  background-color: color-mix(in srgb, var(--group-color) 8%, var(--bg-tab));
-  background-image:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--group-color) 8%, transparent),
-      transparent 75%
-    ),
-    var(--noise-layer);
-  background-size:
-    100% 100%,
-    160px 160px;
-  border: 1px solid
-    color-mix(in srgb, var(--group-color) 25%, var(--border-tab));
+  background-color: var(--bg-explorer);
+  border: 1px solid transparent;
   color: var(--text-primary);
   font-size: 12.5px;
   font-weight: 550;
@@ -589,37 +536,13 @@ textarea {
 }
 
 .tab-group-chip:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--group-color) 14%,
-    var(--bg-tab-hover)
-  );
-  border-color: color-mix(
-    in srgb,
-    var(--group-color) 45%,
-    var(--border-tab-hover)
-  );
+  background-color: var(--bg-tab-hover);
   color: var(--ink);
 }
 
-.tab-group-chip.is-open {
-  border-color: var(--group-color);
-  background-color: color-mix(
-    in srgb,
-    var(--group-color) 16%,
-    var(--bg-tab-hover)
-  );
-  color: var(--ink);
-}
-
+.tab-group-chip.is-open,
 .tab-group-chip.has-active-tab {
-  border-color: color-mix(
-    in srgb,
-    var(--group-color) 50%,
-    var(--border-tab-hover)
-  );
-  background-color: color-mix(in srgb, var(--group-color) 12%, var(--bg-tab));
-  box-shadow: inset 0 -2px 0 var(--group-color);
+  background-color: var(--bg-tab-selected);
   color: var(--ink);
 }
 
@@ -928,8 +851,6 @@ textarea {
 
 .folder-tab:hover {
   background-color: var(--bg-tab-hover);
-  border-color: var(--border-tab-hover);
-  box-shadow: 0 4px 14px var(--shadow);
 }
 
 .folder-tab:focus-visible {
@@ -938,44 +859,8 @@ textarea {
 }
 
 .folder-tab.is-selected {
-  background-color: color-mix(in srgb, var(--forest) 14%, var(--bg-tab));
-  border: 1.5px solid var(--forest);
-  box-shadow:
-    0 0 14px var(--glow),
-    inset 0 0 10px color-mix(in srgb, var(--forest) 8%, transparent);
-}
-
-.folder-tab.is-linked-folder:not(.is-selected) {
-  background-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 14%,
-    var(--bg-tab)
-  );
-  background-image:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--link-highlight, #c084fc) 20%, transparent),
-      transparent 80%
-    ),
-    var(--noise-layer);
-  background-size:
-    100% 100%,
-    160px 160px;
-  border: 1.5px solid
-    color-mix(in srgb, var(--link-highlight, #c084fc) 72%, var(--border-tab));
-  box-shadow:
-    0 0 12px color-mix(in srgb, var(--link-highlight, #c084fc) 22%, transparent),
-    inset 0 0 8px
-      color-mix(in srgb, var(--link-highlight, #c084fc) 8%, transparent);
-}
-
-.folder-tab.is-linked-folder:not(.is-selected):hover {
-  background-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 20%,
-    var(--bg-tab-hover)
-  );
-  border-color: var(--link-highlight, #c084fc);
+  background-color: var(--bg-tab-selected);
+  box-shadow: inset 0 -2px 0 var(--forest);
 }
 
 .folder-tab.is-placeholder {
@@ -990,7 +875,6 @@ textarea {
   opacity: 1;
   border-color: var(--forest);
   background-color: var(--bg-tab-hover);
-  box-shadow: 0 0 0 3px var(--glow);
 }
 
 .folder-tab-top {
@@ -1263,29 +1147,25 @@ textarea {
   border: 1px solid var(--border-subtle);
   background-color: var(--bg-tab);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
   cursor: pointer;
-  transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .explorer-menu-btn:hover {
   background-color: var(--bg-tab-hover);
   border-color: var(--border-tab-hover);
   color: var(--ink);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-  transform: translateY(-1px);
 }
 
 .explorer-menu-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  background-color: var(--bg-row-selected);
 }
 
 .explorer-menu-btn.is-active {
   background-color: var(--bg-row-selected);
-  border-color: color-mix(in srgb, var(--forest) 40%, transparent);
   color: var(--forest);
-  box-shadow: 0 0 8px var(--glow);
 }
 
 .explorer-menu-btn:disabled {
@@ -1492,20 +1372,7 @@ textarea {
 
 /* Current selected parent folder: stands out vs sibling parent folders & children */
 .explorer-row.is-folder.is-selected-parent {
-  background-color: color-mix(
-    in srgb,
-    var(--folder-contrast, #f97316) 24%,
-    var(--bg-elevated)
-  );
-  border-color: color-mix(
-    in srgb,
-    var(--folder-contrast, #f97316) 60%,
-    var(--border-subtle)
-  );
-  box-shadow:
-    inset 3px 0 0 var(--folder-contrast, #f97316),
-    0 2px 10px
-      color-mix(in srgb, var(--folder-contrast, #f97316) 18%, transparent);
+  background-color: var(--bg-row-selected);
   color: var(--ink);
   font-weight: 650;
 }
@@ -1516,12 +1383,7 @@ textarea {
 }
 
 .explorer-row.is-folder.is-selected-parent:hover {
-  background-color: color-mix(
-    in srgb,
-    var(--folder-contrast, #f97316) 32%,
-    var(--bg-elevated)
-  );
-  border-color: var(--folder-contrast, #f97316);
+  background-color: color-mix(in srgb, var(--bg-row-selected) 92%, var(--ink));
 }
 
 .explorer-row.is-folder.is-selected-parent .explorer-item-icon.is-folder-icon,
@@ -1533,26 +1395,15 @@ textarea {
 .explorer-row.is-folder.is-linked-folder:not(.is-selected-parent) {
   background-color: color-mix(
     in srgb,
-    var(--link-highlight, #c084fc) 14%,
-    var(--bg-elevated)
+    var(--link-highlight) 6%,
+    var(--bg-explorer)
   );
-  border-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 50%,
-    var(--border-subtle)
-  );
-  box-shadow: inset 3px 0 0 var(--link-highlight, #c084fc);
   color: var(--ink);
   font-weight: 600;
 }
 
 .explorer-row.is-folder.is-linked-folder:not(.is-selected-parent):hover {
-  background-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 22%,
-    var(--bg-elevated)
-  );
-  border-color: var(--link-highlight, #c084fc);
+  background-color: var(--bg-row-hover);
 }
 
 .explorer-row.is-folder.is-linked-folder:not(.is-selected-parent)
@@ -1573,14 +1424,10 @@ textarea {
 }
 
 .explorer-row.is-note.is-selected {
-  background-color: color-mix(
-    in srgb,
-    var(--forest) 10%,
-    var(--bg-row-selected)
-  );
+  background-color: var(--bg-row-selected);
   color: var(--ink);
-  font-weight: 500;
-  box-shadow: inset 2px 0 0 color-mix(in srgb, var(--forest) 80%, transparent);
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 var(--forest);
 }
 
 .explorer-row.is-note.is-selected .explorer-note-icon {
@@ -1591,26 +1438,15 @@ textarea {
 .explorer-row.is-note.is-linked-note:not(.is-selected) {
   background-color: color-mix(
     in srgb,
-    var(--link-highlight, #c084fc) 15%,
-    var(--bg-elevated)
+    var(--link-highlight) 6%,
+    var(--bg-explorer)
   );
-  border-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 48%,
-    var(--border-subtle)
-  );
-  box-shadow: inset 2.5px 0 0 var(--link-highlight, #c084fc);
   color: var(--ink);
   font-weight: 550;
 }
 
 .explorer-row.is-note.is-linked-note:not(.is-selected):hover {
-  background-color: color-mix(
-    in srgb,
-    var(--link-highlight, #c084fc) 22%,
-    var(--bg-elevated)
-  );
-  border-color: var(--link-highlight, #c084fc);
+  background-color: var(--bg-row-hover);
 }
 
 .explorer-row.is-note.is-linked-note:not(.is-selected) .explorer-note-icon {
@@ -1853,19 +1689,8 @@ textarea {
   max-width: 440px;
   padding: 36px 28px;
   border-radius: 12px;
-  background:
-    radial-gradient(circle at 50% 50%, var(--glow), transparent 75%),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px), var(--bg-editor);
-  background-size:
-    100% 100%,
-    20px 20px,
-    20px 20px,
-    auto;
-  border: 1px solid color-mix(in srgb, var(--forest) 30%, var(--border-subtle));
-  box-shadow:
-    0 16px 48px var(--shadow),
-    0 0 25px var(--glow);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1895,23 +1720,6 @@ textarea {
   padding: 3px 10px;
   border-radius: 9999px;
   margin-bottom: 14px;
-}
-
-.editor-empty-state::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 20px;
-  right: 20px;
-  height: 2px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    var(--forest),
-    var(--secondary),
-    transparent
-  );
-  border-radius: 2px;
 }
 
 .editor-empty-title {
@@ -2426,10 +2234,20 @@ textarea {
   border: none;
   background: transparent;
   color: var(--text-primary);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
   outline: none;
+}
+
+.note-title-input:not(:focus) {
+  text-overflow: ellipsis;
+}
+
+.note-title-input:focus-visible {
+  outline: 2px solid var(--border-selected);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .note-title-input::selection {
@@ -2465,17 +2283,15 @@ body.is-col-resizing * {
 .sidebar-resizer-line {
   width: 1px;
   height: 100%;
-  background-color: var(--border-tab-hover);
+  background-color: var(--border-subtle);
   transition:
     background-color 0.15s ease,
-    box-shadow 0.15s ease,
     width 0.15s ease;
 }
 
 .sidebar-resizer:hover .sidebar-resizer-line,
 .sidebar-resizer.is-active .sidebar-resizer-line {
   background-color: var(--forest);
-  box-shadow: 0 0 10px var(--glow);
   width: 2px;
 }
 
@@ -2531,9 +2347,9 @@ body.is-col-resizing * {
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  background-color: color-mix(in srgb, var(--forest) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--forest) 32%, transparent);
-  color: var(--forest);
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
 }
 
 .editor-split-btn-group {
@@ -2711,9 +2527,9 @@ body.is-col-resizing * {
 }
 
 .editor-split-col.is-active-pane .editor-pane-tag {
-  background-color: color-mix(in srgb, var(--forest) 18%, transparent);
+  background-color: var(--bg-row-selected);
   color: var(--forest);
-  border: 1px solid color-mix(in srgb, var(--forest) 40%, transparent);
+  border: 1px solid transparent;
 }
 
 .editor-pane-empty-title {
@@ -2863,8 +2679,8 @@ body.is-col-resizing * {
   background-color: var(--border-subtle);
   transition:
     background-color 0.15s ease,
-    box-shadow 0.15s ease,
-    width 0.15s ease;
+    width 0.15s ease,
+    height 0.15s ease;
 }
 
 .split-resizer.is-horizontal .split-resizer-line {
@@ -2880,14 +2696,12 @@ body.is-col-resizing * {
 .split-resizer.is-horizontal:hover .split-resizer-line,
 .split-resizer.is-horizontal.is-active .split-resizer-line {
   background-color: var(--forest);
-  box-shadow: 0 0 10px var(--glow);
   width: 2px;
 }
 
 .split-resizer.is-vertical:hover .split-resizer-line,
 .split-resizer.is-vertical.is-active .split-resizer-line {
   background-color: var(--forest);
-  box-shadow: 0 0 10px var(--glow);
   height: 2px;
 }
 
@@ -3134,9 +2948,7 @@ body.is-col-resizing * {
   min-width: 0;
   cursor: pointer;
   transition:
-    transform 0.15s ease,
     border-color 0.15s ease,
-    box-shadow 0.15s ease,
     background-color 0.15s ease;
   display: flex;
   flex-direction: column;
@@ -3146,21 +2958,18 @@ body.is-col-resizing * {
 .theme-option:hover {
   border-color: var(--line-strong);
   background: var(--hover);
-  transform: translateY(-1px);
 }
 
 .theme-option.selected {
   border-color: var(--forest);
-  background: color-mix(in srgb, var(--forest) 6%, var(--surface));
-  box-shadow:
-    0 0 0 1px var(--forest),
-    0 0 16px var(--glow);
+  background: var(--selected);
 }
 
 .theme-card-preview {
   height: 52px;
   border-radius: 6px;
   border: 1px solid var(--line);
+  background-color: var(--paper);
   padding: 8px 12px;
   display: flex;
   align-items: center;
@@ -3180,9 +2989,12 @@ body.is-col-resizing * {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  background-color: var(--forest);
   flex-shrink: 0;
+}
+
+.theme-swatch-dot + .theme-swatch-dot {
+  background-color: var(--accent);
 }
 
 .theme-preview-strip {
@@ -3200,6 +3012,8 @@ body.is-col-resizing * {
   display: inline-flex;
   align-items: center;
   letter-spacing: 0.03em;
+  background-color: var(--surface);
+  color: var(--forest);
 }
 
 .theme-option-title {
@@ -3473,30 +3287,23 @@ body.is-col-resizing * {
   padding: 0 10px;
   margin-left: 8px;
   border-radius: 50px;
-  border: 1px solid color-mix(in srgb, var(--forest) 36%, var(--border-tab));
-  background: color-mix(in srgb, var(--forest) 9%, var(--bg-tab));
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-explorer);
   color: var(--text-primary);
   font-size: 12px;
   font-weight: 550;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
   cursor: pointer;
-  transition: all 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.15s ease;
   user-select: none;
 }
 
 .session-navbar-pill:hover {
-  background: color-mix(in srgb, var(--forest) 18%, var(--bg-tab));
-  border-color: var(--forest);
-  box-shadow:
-    0 0 12px var(--glow),
-    0 2px 6px rgba(0, 0, 0, 0.22);
+  background: var(--bg-row-hover);
   color: var(--ink);
-  transform: translateY(-1px);
 }
 
 .session-navbar-pill:active {
-  transform: translateY(0);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+  background: var(--bg-row-selected);
 }
 
 .session-navbar-pill.is-compact {
@@ -3508,22 +3315,7 @@ body.is-col-resizing * {
 
 .session-pulse-dot {
   color: var(--forest);
-  animation: pulseDot 2s infinite ease-in-out;
   flex-shrink: 0;
-}
-
-@keyframes pulseDot {
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: drop-shadow(0 0 6px var(--forest));
-  }
-  50% {
-    opacity: 0.5;
-    transform: scale(0.9);
-    filter: none;
-  }
 }
 
 .session-navbar-name {
@@ -3579,27 +3371,28 @@ body.is-col-resizing * {
   border: 1px solid var(--border-subtle);
   background: var(--bg-tab);
   color: var(--text-primary);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .catalog-btn:hover {
   color: var(--ink);
   background: var(--bg-tab-hover);
   border-color: var(--border-tab-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
 }
 
 .catalog-tabs {
   display: flex;
   align-items: center;
-  padding: 6px 10px;
-  gap: 4px;
+  padding: 6px;
+  gap: 2px;
   border-bottom: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--bg-explorer) 85%, black);
+  background: var(--bg-explorer);
   flex-shrink: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
 .catalog-tab-btn {
@@ -3607,9 +3400,8 @@ body.is-col-resizing * {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 5px 6px;
-  font-family: var(--font-mono);
+  gap: 4px;
+  padding: 5px 4px;
   font-size: 11px;
   font-weight: 500;
   border-radius: 5px;
@@ -3627,11 +3419,9 @@ body.is-col-resizing * {
 }
 
 .catalog-tab-btn.is-active {
-  background: var(--bg-elevated);
-  color: var(--forest);
-  border-color: color-mix(in srgb, var(--forest) 30%, transparent);
+  background: var(--bg-row-selected);
+  color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
 }
 
 .catalog-tab-badge {
@@ -3642,8 +3432,8 @@ body.is-col-resizing * {
   font-weight: 700;
   padding: 1px 5px;
   border-radius: 10px;
-  background: color-mix(in srgb, var(--forest) 20%, transparent);
-  color: var(--forest);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
 }
 
 .catalog-content {
@@ -3670,7 +3460,6 @@ body.is-col-resizing * {
 
 .catalog-search-wrapper:focus-within {
   border-color: var(--forest);
-  box-shadow: 0 0 6px var(--glow);
 }
 
 .catalog-search-icon {
@@ -3867,7 +3656,6 @@ body.is-col-resizing * {
   width: 7px;
   height: 7px;
   background: var(--forest);
-  box-shadow: 0 0 6px var(--glow);
 }
 
 .outline-level-2 .outline-level-dot {
@@ -5464,7 +5252,7 @@ body.is-col-resizing * {
 }
 
 .note-tab-item:hover {
-  background-color: color-mix(in srgb, var(--bg-editor) 50%, transparent);
+  background-color: var(--bg-tab-hover);
   color: var(--text-primary, var(--ink, #f8fafc));
 }
 

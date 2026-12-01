@@ -5,22 +5,19 @@ export const themes = [
     id: "espresso",
     name: "Warm Espresso",
     mode: "dark",
-    description: "Roasted coffee charcoal with warm caramel amber tones.",
-    colors: ["#191614", "#241f1c", "#d97736", "#8cb88b"],
+    description: "Coffee browns with muted copper and soft sage.",
   },
   {
     id: "slate",
     name: "Deep Slate",
     mode: "dark",
-    description: "Graphite stone with serene sage pine accents.",
-    colors: ["#15181b", "#20242a", "#4ea685", "#d6a858"],
+    description: "Layered blue-gray with dusty teal and soft blue.",
   },
   {
     id: "linen",
     name: "Warm Linen",
     mode: "light",
-    description: "Unbleached oat paper with soft terracotta accents.",
-    colors: ["#f7f4ee", "#fbf9f5", "#b85d38", "#3d6b56"],
+    description: "Oat paper with terracotta and quiet green accents.",
   },
 ] as const;
 
@@ -53,21 +50,16 @@ export function initialTheme(): ThemeId {
 
 export function applyTheme(id: ThemeId): void {
   const theme = themes.find((item) => item.id === id) ?? themes[0];
-  document.documentElement.dataset.theme = theme.id;
-  document.documentElement.style.colorScheme = theme.mode;
+  const root = document.documentElement;
+  root.dataset.theme = theme.id;
+  root.style.colorScheme = theme.mode;
 
   if (typeof window !== "undefined" && window.electronAPI) {
-    document.documentElement.classList.add("app-is-electron");
-    const isDark = theme.mode === "dark";
-    const bgColor = isDark
-      ? theme.id === "espresso"
-        ? "#191614"
-        : "#15181b"
-      : "#f7f4ee";
-    const symbolColor = isDark ? "#f7f1eb" : "#231f1c";
+    root.classList.add("app-is-electron");
+    const palette = getComputedStyle(root);
     void window.electronAPI.window?.setTitleBarOverlay?.({
-      color: bgColor,
-      symbolColor,
+      color: palette.getPropertyValue("--paper").trim(),
+      symbolColor: palette.getPropertyValue("--ink").trim(),
     });
   }
 }

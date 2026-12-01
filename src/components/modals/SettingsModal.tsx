@@ -4,6 +4,7 @@ import {
   Columns,
   Compass,
   FileCode2,
+  Keyboard,
   LayoutTemplate,
   Minus,
   Moon,
@@ -18,7 +19,9 @@ import {
 import { useEscapeKey } from "../../hooks/useDomInteractions";
 import { MONO_FONT_OPTIONS, SANS_FONT_OPTIONS } from "../../lib/fontSettings";
 import { useNotesStore } from "../../store/useNotesStore";
-import { ThemeId, themes } from "../../themes";
+import { useShortcutHint } from "../../store/useShortcutPreferences";
+import { themes } from "../../themes";
+import { ShortcutSettings } from "./ShortcutSettings";
 
 interface SettingsModalProps {
   onClose: () => void;
@@ -43,6 +46,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
   );
   const toggleRightSidebar = useNotesStore((s) => s.toggleRightSidebar);
   const resetLayoutWidths = useNotesStore((s) => s.resetLayoutWidths);
+  const navbarShortcut = useShortcutHint("navbar");
+  const explorerShortcut = useShortcutHint("explorer");
+  const catalogShortcut = useShortcutHint("catalog");
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -82,6 +88,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 {activeTab === "theme" && "Themes & Color Accents"}
                 {activeTab === "fonts" && "Typography, Sizing & Line Spacing"}
                 {activeTab === "layout" && "Workspace Layout & Panes"}
+                {activeTab === "shortcuts" && "Keyboard Shortcuts"}
               </span>
             </div>
           </div>
@@ -129,6 +136,15 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
               <LayoutTemplate size={16} strokeWidth={1.8} />
               <span>Layout</span>
             </button>
+            <button
+              type="button"
+              className={`settings-nav-item ${activeTab === "shortcuts" ? "is-active" : ""}`}
+              aria-label="Keyboard Shortcuts"
+              onClick={() => setActiveTab("shortcuts")}
+            >
+              <Keyboard size={16} strokeWidth={1.8} />
+              <span>Shortcuts</span>
+            </button>
           </aside>
 
           {/* Right Content Panel */}
@@ -166,39 +182,24 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                             className={`theme-option ${theme === option.id ? "selected" : ""}`}
                             key={option.id}
                             aria-pressed={theme === option.id}
-                            onClick={() => chooseTheme(option.id as ThemeId)}
+                            onClick={() => chooseTheme(option.id)}
                           >
                             <div
                               className="theme-card-preview"
-                              style={{ backgroundColor: option.colors[0] }}
+                              data-theme={option.id}
                             >
                               <div className="theme-swatches">
                                 <span
                                   className="theme-swatch-dot"
-                                  style={{
-                                    backgroundColor: option.colors[2],
-                                    boxShadow: `0 0 10px ${option.colors[2]}40`,
-                                  }}
-                                  title={`Primary accent: ${option.colors[2]}`}
+                                  title="Primary accent"
                                 />
                                 <span
                                   className="theme-swatch-dot"
-                                  style={{
-                                    backgroundColor: option.colors[3],
-                                    boxShadow: `0 0 8px ${option.colors[3]}30`,
-                                  }}
-                                  title={`Secondary accent: ${option.colors[3]}`}
+                                  title="Secondary accent"
                                 />
                               </div>
                               <div className="theme-preview-strip">
-                                <span
-                                  className="theme-preview-pill"
-                                  style={{
-                                    backgroundColor: `${option.colors[2]}22`,
-                                    color: option.colors[2],
-                                    border: `1px solid ${option.colors[2]}44`,
-                                  }}
-                                >
+                                <span className="theme-preview-pill">
                                   Accent
                                 </span>
                               </div>
@@ -511,8 +512,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                       <div>
                         <span className="mock-title">Slim Top Navbar</span>
                         <span className="mock-subtitle">
-                          Collapse header bar into a single-line folder strip
-                          (Ctrl+Shift+\)
+                          Collapse header bar into a single-line folder strip (
+                          {navbarShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -533,7 +534,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                       <div>
                         <span className="mock-title">Left File Explorer</span>
                         <span className="mock-subtitle">
-                          Show folder tree and notes sidebar (Ctrl+\)
+                          Show folder tree and notes sidebar (
+                          {explorerShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -556,8 +558,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                           Right Catalog & Outline
                         </span>
                         <span className="mock-subtitle">
-                          Show table of contents, tags, and note statistics
-                          (Ctrl+])
+                          Show table of contents, tags, and note statistics (
+                          {catalogShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -570,6 +572,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 </div>
               </div>
             )}
+            {activeTab === "shortcuts" && <ShortcutSettings />}
           </main>
         </div>
       </div>

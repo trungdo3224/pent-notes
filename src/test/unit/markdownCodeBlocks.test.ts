@@ -266,6 +266,17 @@ describe("Markdown viewer code-block handling", () => {
     expect(cssText).not.toContain("color-mix(in srgb, #000000 24%");
   });
 
+  it("suppresses the editor outline when selecting Markdown text", () => {
+    const mountedView = mountMarkdownView("Example note");
+    mounted.push(mountedView);
+    const { view } = mountedView;
+
+    view.focus();
+    view.dispatch({ selection: { anchor: 0, head: 7 } });
+
+    expect(getComputedStyle(view.dom).outline).toBe("none");
+  });
+
   it("skips tilde fences, nested fences, and inline code in catalog extractors & heading scroll", () => {
     const noteBody = [
       "# Real Top Heading",

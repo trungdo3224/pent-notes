@@ -76,7 +76,7 @@ const codeEditorTheme = EditorView.theme({
     padding: "14px 0 40px 0",
     caretColor: "var(--caret, #38bdf8)",
   },
-  ".cm-focused": {
+  "&.cm-focused": {
     outline: "none",
   },
   ".cm-line": {

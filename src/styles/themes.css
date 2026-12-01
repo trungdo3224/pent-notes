@@ -26,51 +26,50 @@
    Roasted coffee charcoal, warm caramel amber, calming and grounded.
    -------------------------------------------------------------------------- */
 :root,
-:root[data-theme="espresso"] {
+[data-theme="espresso"] {
   color-scheme: dark;
 
   /* Base Surfaces */
-  --paper: #191614;
-  --sidebar: #1d1917;
-  --surface: #241f1c;
-  --surface-muted: #2b2521;
-  --hover: #332c27;
-  --selected: #3c342e;
+  --paper: #211c19;
+  --sidebar: #24201d;
+  --surface: #302925;
+  --surface-muted: #37302b;
+  --hover: #37302b;
+  --selected: #423730;
 
   /* Typography & Borders */
   --ink: #f7f1eb;
-  --heading: #f3ece4;
-  --text: #d8cec3;
-  --muted: #94887d;
-  --line: #2e2723;
-  --line-strong: #403630;
+  --heading: #eee5db;
+  --text: #ded1c5;
+  --muted: #c0b0a2;
+  --line: #3c342e;
+  --line-strong: #52443a;
 
   /* Accents */
-  --forest: #d97736;
-  --primary-hover: #e68545;
-  --button-text: #191614;
-  --accent: #e5a962;
-  --secondary: #c27a4e;
-  --folder-contrast: #d97736;
-  --caret: #e08844;
-  --link-highlight: #e5a962;
+  --forest: #d69a68;
+  --primary-hover: #e0ab7c;
+  --button-text: #211c19;
+  --accent: #a7bd9d;
+  --folder-contrast: var(--forest);
+  --caret: var(--forest);
+  --link-highlight: #dfaf86;
 
   /* Code Syntax Base */
-  --code-bg: #141210;
-  --code-header: #1c1815;
-  --code-border: #2c2521;
+  --code-bg: #29221e;
+  --code-header: #302925;
+  --code-border: #423730;
   --code-text: #ece4db;
-  --code-comment: #8c8075;
-  --code-caret: #e08844;
-  --code-keyword: #e08844;
-  --code-string: #8cb88b;
-  --code-title: #e5a962;
-  --inline-code-bg: #28221d;
-  --inline-code-border: #3d342c;
-  --inline-code-text: #e5a962;
+  --code-comment: #a49a8e;
+  --code-caret: var(--caret);
+  --code-keyword: #dcb295;
+  --code-string: #adc49f;
+  --code-title: #e2b581;
+  --inline-code-bg: #29221e;
+  --inline-code-border: #423730;
+  --inline-code-text: #dfaf86;
 
   /* Selection */
-  --selection-bg: rgba(217, 119, 54, 0.32);
+  --selection-bg: rgba(214, 154, 104, 0.27);
   --selection-text: #ffffff;
 
   /* Subtle Scrollbars */
@@ -91,51 +90,50 @@
    2. DEEP SLATE (Dark)
    Graphite stone, river slate, and tranquil sage pine.
    -------------------------------------------------------------------------- */
-:root[data-theme="slate"] {
+[data-theme="slate"] {
   color-scheme: dark;
 
   /* Base Surfaces */
-  --paper: #15181b;
-  --sidebar: #191c20;
-  --surface: #20242a;
-  --surface-muted: #272c33;
-  --hover: #2f353e;
-  --selected: #38404a;
+  --paper: #252c35;
+  --sidebar: #29313b;
+  --surface: #343d49;
+  --surface-muted: #303944;
+  --hover: #353f4b;
+  --selected: #3c4653;
 
   /* Typography & Borders */
   --ink: #f0f4f8;
-  --heading: #e6edf4;
-  --text: #cbd5e1;
-  --muted: #828d9c;
-  --line: #2b313a;
-  --line-strong: #3c4450;
+  --heading: #e5ebf1;
+  --text: #d2dce5;
+  --muted: #bac5d0;
+  --line: #3b4552;
+  --line-strong: #505e6d;
 
   /* Accents */
-  --forest: #4ea685;
-  --primary-hover: #5eb896;
-  --button-text: #0d1a15;
-  --accent: #60a5fa;
-  --secondary: #68b598;
-  --folder-contrast: #4ea685;
-  --caret: #4ea685;
-  --link-highlight: #72bfa0;
+  --forest: #9fc3bc;
+  --primary-hover: #afd0c9;
+  --button-text: #202b2b;
+  --accent: #a5bce0;
+  --folder-contrast: var(--forest);
+  --caret: var(--forest);
+  --link-highlight: #aac3e6;
 
   /* Code Syntax Base */
-  --code-bg: #121417;
-  --code-header: #171b1f;
-  --code-border: #282e36;
+  --code-bg: #29313b;
+  --code-header: #303944;
+  --code-border: #414c5a;
   --code-text: #e2e8f0;
-  --code-comment: #788596;
-  --code-caret: #4ea685;
-  --code-keyword: #68b598;
-  --code-string: #d6a858;
-  --code-title: #62bca0;
-  --inline-code-bg: #20272e;
-  --inline-code-border: #303c47;
-  --inline-code-text: #62bca0;
+  --code-comment: #a3afbc;
+  --code-caret: var(--caret);
+  --code-keyword: #a5c2e3;
+  --code-string: #bed0a6;
+  --code-title: #9fc8bc;
+  --inline-code-bg: #29313b;
+  --inline-code-border: #414c5a;
+  --inline-code-text: #aac3e6;
 
   /* Selection */
-  --selection-bg: rgba(78, 166, 133, 0.32);
+  --selection-bg: rgba(159, 195, 188, 0.27);
   --selection-text: #ffffff;
 
   /* Subtle Scrollbars */
@@ -156,51 +154,50 @@
    3. WARM LINEN (Light)
    Unbleached oat paper, terracotta, deep espresso ink. Zero glare.
    -------------------------------------------------------------------------- */
-:root[data-theme="linen"] {
+[data-theme="linen"] {
   color-scheme: light;
 
   /* Base Surfaces */
-  --paper: #f7f4ee;
-  --sidebar: #f1ede5;
-  --surface: #fbf9f5;
-  --surface-muted: #ece6dc;
-  --hover: #e5ded2;
-  --selected: #ddd4c5;
+  --paper: #f3eee6;
+  --sidebar: #efe9df;
+  --surface: #fbf8f2;
+  --surface-muted: #f0eae0;
+  --hover: #eae2d6;
+  --selected: #e6dccd;
 
   /* Typography & Borders */
   --ink: #231f1c;
-  --heading: #231f1c;
-  --text: #3f3933;
-  --muted: #787067;
-  --line: #e0d9ce;
-  --line-strong: #cec4b5;
+  --heading: #39332d;
+  --text: #494038;
+  --muted: #62584e;
+  --line: #e0d8cc;
+  --line-strong: #c9bcab;
 
   /* Accents */
-  --forest: #b85d38;
-  --primary-hover: #a14e2b;
+  --forest: #8a4d35;
+  --primary-hover: #78412d;
   --button-text: #ffffff;
   --accent: #3d6b56;
-  --secondary: #3d6b56;
-  --folder-contrast: #b85d38;
-  --caret: #b85d38;
-  --link-highlight: #944929;
+  --folder-contrast: var(--forest);
+  --caret: var(--forest);
+  --link-highlight: #744735;
 
   /* Code Syntax Base */
-  --code-bg: #f0ece3;
-  --code-header: #e7e1d5;
-  --code-border: #d8d0c2;
+  --code-bg: #f0eae0;
+  --code-header: #eae2d6;
+  --code-border: #ddd3c5;
   --code-text: #2a2521;
-  --code-comment: #7a7064;
-  --code-caret: #b85d38;
-  --code-keyword: #a8502d;
+  --code-comment: #62584e;
+  --code-caret: var(--caret);
+  --code-keyword: #854b38;
   --code-string: #3f6b4d;
-  --code-title: #a8502d;
-  --inline-code-bg: rgba(184, 93, 56, 0.08);
-  --inline-code-border: rgba(184, 93, 56, 0.22);
-  --inline-code-text: #944929;
+  --code-title: #854b38;
+  --inline-code-bg: #f0eae0;
+  --inline-code-border: #ddd3c5;
+  --inline-code-text: #744735;
 
   /* Selection */
-  --selection-bg: rgba(184, 93, 56, 0.22);
+  --selection-bg: rgba(138, 77, 53, 0.19);
   --selection-text: #231f1c;
 
   /* Subtle Scrollbars */
