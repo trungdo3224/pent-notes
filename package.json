@@ -7,6 +7,7 @@
   "build": {
     "appId": "com.pentnotes.app",
     "productName": "PentNotes",
+    "files": ["out/main/**", "out/preload/**", "out/renderer/**"],
     "directories": {
       "buildResources": "resources"
     },
@@ -26,7 +27,7 @@
     "dev:electron": "electron-vite dev",
     "build:electron": "electron-vite build",
     "preview:electron": "electron-vite preview",
-    "package": "electron-builder --win",
+    "package": "electron-vite build && electron-builder --win",
     "start": "electron-vite dev",
     "test": "tsc -b && eslint src && vitest run",
     "test:unit": "vitest run",

@@ -1,3 +1,4 @@
+import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { Code, Plus, X } from "lucide-react";
 import { clampMenuPosition } from "../../hooks/useDomInteractions";
@@ -264,15 +265,16 @@ export const NoteTabsBar: React.FC = () => {
           );
         })}
 
-        <button
-          type="button"
-          className="note-tab-new-btn"
-          onClick={handleCreateNew}
-          title="New Note (Ctrl+N)"
-          aria-label="New Note"
-        >
-          <Plus size={14} strokeWidth={2} />
-        </button>
+        <ShortcutTooltip action="newNote" label="New Note">
+          <button
+            type="button"
+            className="note-tab-new-btn"
+            onClick={handleCreateNew}
+            aria-label="New Note"
+          >
+            <Plus size={14} strokeWidth={2} />
+          </button>
+        </ShortcutTooltip>
 
         <button
           type="button"

@@ -1,3 +1,4 @@
+import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
@@ -311,15 +312,16 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
     >
       {/* Header */}
       <div className="catalog-header">
-        <button
-          type="button"
-          className="catalog-btn"
-          onClick={toggleRightSidebar}
-          title="Collapse catalog sidebar (Ctrl+])"
-          aria-label="Collapse catalog"
-        >
-          <PanelRightClose size={16} strokeWidth={1.8} />
-        </button>
+        <ShortcutTooltip action="catalog" label="Collapse catalog">
+          <button
+            type="button"
+            className="catalog-btn"
+            onClick={toggleRightSidebar}
+            aria-label="Collapse catalog"
+          >
+            <PanelRightClose size={16} strokeWidth={1.8} />
+          </button>
+        </ShortcutTooltip>
       </div>
 
       {/* Tabs Row */}

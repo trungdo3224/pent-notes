@@ -110,6 +110,21 @@ describe("App keyboard shortcuts", () => {
     );
   });
 
+  it("shows the current shortcut in a tooltip on keyboard focus", async () => {
+    render(<App />);
+    openShortcutSettings();
+    expect(screen.getByText("Shortcut reference")).toBeInTheDocument();
+    const change = screen.getByRole("button", {
+      name: "Change shortcut for Search notes",
+    });
+    fireEvent.click(change);
+    fireEvent.keyDown(change, { key: "j", ctrlKey: true });
+    fireEvent.click(screen.getByRole("button", { name: "Close settings" }));
+
+    fireEvent.focus(screen.getByRole("button", { name: "Search notes" }));
+    expect(await screen.findByRole("tooltip")).toHaveTextContent("Ctrl+J");
+  });
+
   it("ignores conflicting settings read from storage", () => {
     localStorage.setItem(
       SHORTCUT_STORAGE_KEY,

@@ -5583,6 +5583,97 @@ body.is-col-resizing * {
 }
 
 /* Sizing & Spacing Cards */
+.settings-shortcut-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.settings-shortcut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.settings-shortcuts-pane kbd,
+.shortcut-tooltip kbd {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 5px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font: 11px var(--font-mono);
+}
+
+.shortcut-tooltip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--text-primary);
+  border-color: var(--line);
+}
+
+.settings-shortcuts-pane .settings-reset-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.settings-shortcut-row button[aria-pressed="true"],
+.settings-shortcut-row button:focus-visible,
+.shortcut-reference summary:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+.shortcut-capture-hint,
+.shortcut-capture-error,
+.shortcut-reference p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.shortcut-capture-error {
+  color: var(--warning-text);
+}
+
+.shortcut-reference {
+  display: grid;
+  gap: 8px;
+}
+
+.shortcut-reference details {
+  border-top: 1px solid var(--line);
+}
+
+.shortcut-reference summary {
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.shortcut-reference dl {
+  margin: 0 0 8px;
+}
+
+.shortcut-reference-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+}
+
+.shortcut-reference-row dd {
+  flex: 1;
+  margin: 0;
+  color: var(--text-secondary);
+}
+
 .settings-card-group {
   display: grid;
   grid-template-columns: 1fr 1fr;

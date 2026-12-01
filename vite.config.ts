@@ -377,6 +377,11 @@ function localBackendPlugin(): Plugin {
 }
 
 export default defineConfig({
+  server: {
+    watch: {
+      ignored: ["**/.cache/**", "**/out/**", "**/dist/**"],
+    },
+  },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

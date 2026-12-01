@@ -1,3 +1,4 @@
+import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React, { useEffect, useMemo, useRef } from "react";
 import {
   ChevronDown,
@@ -135,40 +136,43 @@ export const NoteEditor: React.FC = () => {
         <div className="editor-topbar">
           <div className="editor-topbar-left">
             {isSidebarCollapsed && (
-              <button
-                type="button"
-                className="sidebar-expand-btn"
-                onClick={toggleSidebar}
-                title="Expand sidebar"
-                aria-label="Expand sidebar"
-              >
-                <PanelLeftOpen size={15} strokeWidth={1.8} />
-              </button>
+              <ShortcutTooltip action="explorer" label="Expand file explorer">
+                <button
+                  type="button"
+                  className="sidebar-expand-btn"
+                  onClick={toggleSidebar}
+                  aria-label="Expand sidebar"
+                >
+                  <PanelLeftOpen size={15} strokeWidth={1.8} />
+                </button>
+              </ShortcutTooltip>
             )}
             {isNavbarCollapsed && (
-              <button
-                type="button"
-                className="sidebar-expand-btn"
-                onClick={toggleNavbar}
-                title="Expand top navbar"
-                aria-label="Expand top navbar"
-              >
-                <PanelTopOpen size={15} strokeWidth={1.8} />
-              </button>
+              <ShortcutTooltip action="navbar" label="Expand top navbar">
+                <button
+                  type="button"
+                  className="sidebar-expand-btn"
+                  onClick={toggleNavbar}
+                  aria-label="Expand top navbar"
+                >
+                  <PanelTopOpen size={15} strokeWidth={1.8} />
+                </button>
+              </ShortcutTooltip>
             )}
             <NoteBreadcrumb segments={breadcrumb} />
           </div>
           <div className="editor-topbar-controls">
             {isRightSidebarCollapsed && (
-              <button
-                type="button"
-                className="sidebar-expand-btn is-right-btn"
-                onClick={toggleRightSidebar}
-                title="Expand right catalog sidebar"
-                aria-label="Expand right sidebar"
-              >
-                <PanelRightOpen size={15} strokeWidth={1.8} />
-              </button>
+              <ShortcutTooltip action="catalog" label="Expand note catalog">
+                <button
+                  type="button"
+                  className="sidebar-expand-btn is-right-btn"
+                  onClick={toggleRightSidebar}
+                  aria-label="Expand right sidebar"
+                >
+                  <PanelRightOpen size={15} strokeWidth={1.8} />
+                </button>
+              </ShortcutTooltip>
             )}
           </div>
         </div>
@@ -265,15 +269,16 @@ export const NoteEditor: React.FC = () => {
       <div className="editor-topbar">
         <div className="editor-topbar-left">
           {isSidebarCollapsed && (
-            <button
-              type="button"
-              className="sidebar-expand-btn"
-              onClick={toggleSidebar}
-              title="Expand sidebar"
-              aria-label="Expand sidebar"
-            >
-              <PanelLeftOpen size={15} strokeWidth={1.8} />
-            </button>
+            <ShortcutTooltip action="explorer" label="Expand file explorer">
+              <button
+                type="button"
+                className="sidebar-expand-btn"
+                onClick={toggleSidebar}
+                aria-label="Expand sidebar"
+              >
+                <PanelLeftOpen size={15} strokeWidth={1.8} />
+              </button>
+            </ShortcutTooltip>
           )}
 
           {!isSplitViewActive && <NoteBreadcrumb segments={breadcrumb} />}
@@ -379,15 +384,16 @@ export const NoteEditor: React.FC = () => {
           </div>
 
           {isRightSidebarCollapsed && (
-            <button
-              type="button"
-              className="sidebar-expand-btn is-right-btn"
-              onClick={toggleRightSidebar}
-              title="Expand right catalog sidebar"
-              aria-label="Expand right sidebar"
-            >
-              <PanelRightOpen size={15} strokeWidth={1.8} />
-            </button>
+            <ShortcutTooltip action="catalog" label="Expand note catalog">
+              <button
+                type="button"
+                className="sidebar-expand-btn is-right-btn"
+                onClick={toggleRightSidebar}
+                aria-label="Expand right sidebar"
+              >
+                <PanelRightOpen size={15} strokeWidth={1.8} />
+              </button>
+            </ShortcutTooltip>
           )}
         </div>
       </div>

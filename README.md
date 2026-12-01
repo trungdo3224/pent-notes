@@ -139,14 +139,10 @@ npm run preview:electron
 
 ## Keyboard Shortcuts
 
-| Shortcut | Action |
-| :--- | :--- |
-| `Ctrl+P` / `Cmd+P` | Open Global Search modal |
-| `Ctrl+N` / `Cmd+N` | Create a new note |
-| `Ctrl+\` / `Cmd+\` | Split active pane vertically |
-| `Ctrl+B` / `Cmd+B` | Toggle left folder explorer sidebar |
-| `Ctrl+,` / `Cmd+,` | Open Preferences & Theme Settings |
-| `Esc` | Close active modal dialog |
+Open **Settings > Shortcuts** to see, change, or reset workspace key bindings.
+Hover over or focus an action button to see its current shortcut. The
+[keyboard shortcuts guide](docs/KEYBOARD_SHORTCUTS.md) includes editor and
+context-specific keys.
 
 ---
 

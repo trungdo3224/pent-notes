@@ -1,3 +1,4 @@
+import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React, {
   useCallback,
   useEffect,
@@ -784,16 +785,18 @@ export const FolderExplorer: React.FC = () => {
               )}
             </div>
 
-            <button
-              type="button"
-              className="explorer-menu-btn"
-              onClick={() => {
-                closeFolderMenu();
-                toggleSidebar();
-              }}
-            >
-              <PanelLeftClose size={15} strokeWidth={1.8} />
-            </button>
+            <ShortcutTooltip action="explorer" label="Collapse file explorer">
+              <button
+                type="button"
+                className="explorer-menu-btn"
+                onClick={() => {
+                  closeFolderMenu();
+                  toggleSidebar();
+                }}
+              >
+                <PanelLeftClose size={15} strokeWidth={1.8} />
+              </button>
+            </ShortcutTooltip>
           </div>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React from "react";
 import {
   ChevronDown,
@@ -82,15 +83,16 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
 
   return (
     <>
-      <button
-        type="button"
-        className={`navbar-icon-btn${compactClass}`}
-        onClick={onOpenSearch}
-        title="Search notes (Ctrl+K)"
-        aria-label="Search notes"
-      >
-        <Search size={iconSize} strokeWidth={strokeWidth} />
-      </button>
+      <ShortcutTooltip action="search" label="Search notes">
+        <button
+          type="button"
+          className={`navbar-icon-btn${compactClass}`}
+          onClick={onOpenSearch}
+          aria-label="Search notes"
+        >
+          <Search size={iconSize} strokeWidth={strokeWidth} />
+        </button>
+      </ShortcutTooltip>
 
       <div className="plus-menu-container" ref={plusMenuRef}>
         <button
@@ -182,33 +184,34 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
         )}
       </div>
 
-      <button
-        type="button"
-        className={`navbar-icon-btn navbar-settings-btn${compactClass}`}
-        onClick={onOpenSettings}
-        title="Settings (Themes, Fonts, Layout)"
-        aria-label="Settings"
-      >
-        <Settings size={iconSize} strokeWidth={strokeWidth} />
-      </button>
+      <ShortcutTooltip action="settings" label="Settings">
+        <button
+          type="button"
+          className={`navbar-icon-btn navbar-settings-btn${compactClass}`}
+          onClick={onOpenSettings}
+          aria-label="Settings"
+        >
+          <Settings size={iconSize} strokeWidth={strokeWidth} />
+        </button>
+      </ShortcutTooltip>
 
-      <button
-        type="button"
-        className={`navbar-icon-btn${compactClass}${compact ? " is-highlight" : ""}`}
-        onClick={onToggleNavbar}
-        title={
-          compact
-            ? "Expand top navbar (Ctrl+Shift+\\)"
-            : "Slim top navbar (Ctrl+Shift+\\)"
-        }
-        aria-label={compact ? "Expand top navbar" : "Slim top navbar"}
+      <ShortcutTooltip
+        action="navbar"
+        label={compact ? "Expand top navbar" : "Slim top navbar"}
       >
-        {compact ? (
-          <PanelTopOpen size={14} strokeWidth={1.9} />
-        ) : (
-          <PanelTopClose size={16} strokeWidth={1.8} />
-        )}
-      </button>
+        <button
+          type="button"
+          className={`navbar-icon-btn${compactClass}${compact ? " is-highlight" : ""}`}
+          onClick={onToggleNavbar}
+          aria-label={compact ? "Expand top navbar" : "Slim top navbar"}
+        >
+          {compact ? (
+            <PanelTopOpen size={14} strokeWidth={1.9} />
+          ) : (
+            <PanelTopClose size={16} strokeWidth={1.8} />
+          )}
+        </button>
+      </ShortcutTooltip>
     </>
   );
 };

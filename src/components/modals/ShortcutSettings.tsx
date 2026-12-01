@@ -10,6 +10,7 @@ import {
   type ShortcutAction,
 } from "../../lib/shortcuts";
 import { useShortcutPreferences } from "../../store/useShortcutPreferences";
+import { ShortcutReference } from "./ShortcutReference";
 
 const MODIFIER_KEYS = new Set(["Control", "Meta", "Shift", "Alt"]);
 
@@ -49,7 +50,10 @@ export function ShortcutSettings() {
         <div className="settings-intro-row">
           <div>
             <h3>Keyboard Shortcuts</h3>
-            <p>Change shortcuts for this app across workspaces.</p>
+            <p>
+              These bindings apply across workspaces. Choose Change to record a
+              new key.
+            </p>
           </div>
           <button
             type="button"
@@ -120,6 +124,7 @@ export function ShortcutSettings() {
           );
         })}
       </ul>
+      <ShortcutReference />
     </div>
   );
 }
