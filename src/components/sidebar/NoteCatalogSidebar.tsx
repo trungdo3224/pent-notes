@@ -36,6 +36,7 @@ import {
   resolveActiveNoteData,
   useNotesStore,
 } from "../../store/useNotesStore";
+import { useShortcutHint } from "../../store/useShortcutPreferences";
 
 import { OllamaChatbox } from "../OllamaChatbox";
 
@@ -63,6 +64,7 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
   const setRightSidebarTab = useNotesStore((s) => s.setRightSidebarTab);
   const activeNoteContents = useNotesStore((s) => s.activeNoteContents);
   const loadNoteContent = useNotesStore((s) => s.loadNoteContent);
+  const catalogShortcut = useShortcutHint("catalog");
 
   const [headingFilter, setHeadingFilter] = useState("");
   const [copiedPath, copyPath] = useCopyFeedback();
@@ -315,8 +317,9 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
           type="button"
           className="catalog-btn"
           onClick={toggleRightSidebar}
-          title="Collapse catalog sidebar (Ctrl+])"
+          title={`Collapse catalog sidebar (${catalogShortcut.label})`}
           aria-label="Collapse catalog"
+          aria-keyshortcuts={catalogShortcut.aria}
         >
           <PanelRightClose size={16} strokeWidth={1.8} />
         </button>

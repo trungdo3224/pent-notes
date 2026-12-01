@@ -6,6 +6,7 @@ import { findNoteAcrossFolders, findNoteNode } from "../../lib/treeUtils";
 import { FloatingContextMenu } from "../shared/FloatingContextMenu";
 import { NoteFileIcon } from "../shared/NoteMetaBadges";
 import { isNotePendingSave, useNotesStore } from "../../store/useNotesStore";
+import { useShortcutHint } from "../../store/useShortcutPreferences";
 import { NoteItem } from "../../types";
 
 interface TabContextMenuState {
@@ -32,6 +33,7 @@ export const NoteTabsBar: React.FC = () => {
   const splitPane = useNotesStore((s) => s.splitPane);
   const createNote = useNotesStore((s) => s.createNote);
   const createCodeFile = useNotesStore((s) => s.createCodeFile);
+  const newNoteShortcut = useShortcutHint("newNote");
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [contextMenu, setContextMenu] = useState<TabContextMenuState | null>(
@@ -268,8 +270,9 @@ export const NoteTabsBar: React.FC = () => {
           type="button"
           className="note-tab-new-btn"
           onClick={handleCreateNew}
-          title="New Note (Ctrl+N)"
+          title={`New Note (${newNoteShortcut.label})`}
           aria-label="New Note"
+          aria-keyshortcuts={newNoteShortcut.aria}
         >
           <Plus size={14} strokeWidth={2} />
         </button>

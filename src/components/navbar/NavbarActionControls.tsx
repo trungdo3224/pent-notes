@@ -13,6 +13,7 @@ import {
   Search,
   Settings,
 } from "lucide-react";
+import { useShortcutHint } from "../../store/useShortcutPreferences";
 
 interface SessionPillButtonProps {
   sessionName: string;
@@ -79,6 +80,10 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
   const compactClass = compact ? " is-compact" : "";
   const iconSize = compact ? 14 : 16;
   const strokeWidth = compact ? 1.9 : 1.8;
+  const searchShortcut = useShortcutHint("search");
+  const settingsShortcut = useShortcutHint("settings");
+  const navbarShortcut = useShortcutHint("navbar");
+  const navbarAction = compact ? "Expand top navbar" : "Slim top navbar";
 
   return (
     <>
@@ -86,8 +91,9 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
         type="button"
         className={`navbar-icon-btn${compactClass}`}
         onClick={onOpenSearch}
-        title="Search notes (Ctrl+K)"
+        title={`Search notes (${searchShortcut.label})`}
         aria-label="Search notes"
+        aria-keyshortcuts={searchShortcut.aria}
       >
         <Search size={iconSize} strokeWidth={strokeWidth} />
       </button>
@@ -186,8 +192,9 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
         type="button"
         className={`navbar-icon-btn navbar-settings-btn${compactClass}`}
         onClick={onOpenSettings}
-        title="Settings (Themes, Fonts, Layout)"
+        title={`Settings (${settingsShortcut.label})`}
         aria-label="Settings"
+        aria-keyshortcuts={settingsShortcut.aria}
       >
         <Settings size={iconSize} strokeWidth={strokeWidth} />
       </button>
@@ -196,12 +203,9 @@ export const NavbarActionControls: React.FC<NavbarActionControlsProps> = ({
         type="button"
         className={`navbar-icon-btn${compactClass}${compact ? " is-highlight" : ""}`}
         onClick={onToggleNavbar}
-        title={
-          compact
-            ? "Expand top navbar (Ctrl+Shift+\\)"
-            : "Slim top navbar (Ctrl+Shift+\\)"
-        }
-        aria-label={compact ? "Expand top navbar" : "Slim top navbar"}
+        title={`${navbarAction} (${navbarShortcut.label})`}
+        aria-label={navbarAction}
+        aria-keyshortcuts={navbarShortcut.aria}
       >
         {compact ? (
           <PanelTopOpen size={14} strokeWidth={1.9} />

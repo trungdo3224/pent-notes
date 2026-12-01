@@ -5795,6 +5795,57 @@ body.is-col-resizing * {
 }
 
 /* Sizing & Spacing Cards */
+.settings-shortcut-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.settings-shortcuts-pane .settings-reset-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.settings-shortcut-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+
+.settings-shortcut-row kbd {
+  border-radius: 4px;
+  padding: 3px 6px;
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+.settings-shortcut-row button[aria-pressed="true"],
+.settings-shortcut-row button:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 1px;
+}
+
+.shortcut-capture-hint,
+.shortcut-capture-error {
+  margin: 0;
+  font-size: 12px;
+}
+
+.shortcut-capture-hint {
+  color: var(--text-secondary);
+}
+
+.shortcut-capture-error {
+  color: var(--warning-text);
+}
+
 .settings-card-group {
   display: grid;
   grid-template-columns: 1fr 1fr;

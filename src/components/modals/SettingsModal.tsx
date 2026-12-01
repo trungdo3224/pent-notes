@@ -4,6 +4,7 @@ import {
   Columns,
   Compass,
   FileCode2,
+  Keyboard,
   LayoutTemplate,
   Minus,
   Moon,
@@ -18,7 +19,9 @@ import {
 import { useEscapeKey } from "../../hooks/useDomInteractions";
 import { MONO_FONT_OPTIONS, SANS_FONT_OPTIONS } from "../../lib/fontSettings";
 import { useNotesStore } from "../../store/useNotesStore";
+import { useShortcutHint } from "../../store/useShortcutPreferences";
 import { ThemeId, themes } from "../../themes";
+import { ShortcutSettings } from "./ShortcutSettings";
 
 interface SettingsModalProps {
   onClose: () => void;
@@ -43,6 +46,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
   );
   const toggleRightSidebar = useNotesStore((s) => s.toggleRightSidebar);
   const resetLayoutWidths = useNotesStore((s) => s.resetLayoutWidths);
+  const navbarShortcut = useShortcutHint("navbar");
+  const explorerShortcut = useShortcutHint("explorer");
+  const catalogShortcut = useShortcutHint("catalog");
 
   const handleBackdropClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget) {
@@ -82,6 +88,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 {activeTab === "theme" && "Themes & Color Accents"}
                 {activeTab === "fonts" && "Typography, Sizing & Line Spacing"}
                 {activeTab === "layout" && "Workspace Layout & Panes"}
+                {activeTab === "shortcuts" && "Keyboard Shortcuts"}
               </span>
             </div>
           </div>
@@ -128,6 +135,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
             >
               <LayoutTemplate size={16} strokeWidth={1.8} />
               <span>Layout</span>
+            </button>
+
+            <button
+              type="button"
+              className={`settings-nav-item ${activeTab === "shortcuts" ? "is-active" : ""}`}
+              aria-label="Keyboard Shortcuts"
+              onClick={() => setActiveTab("shortcuts")}
+            >
+              <Keyboard size={16} strokeWidth={1.8} />
+              <span>Shortcuts</span>
             </button>
           </aside>
 
@@ -512,7 +529,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                         <span className="mock-title">Slim Top Navbar</span>
                         <span className="mock-subtitle">
                           Collapse header bar into a single-line folder strip
-                          (Ctrl+Shift+\)
+                          ({navbarShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -533,7 +550,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                       <div>
                         <span className="mock-title">Left File Explorer</span>
                         <span className="mock-subtitle">
-                          Show folder tree and notes sidebar (Ctrl+\)
+                          Show folder tree and notes sidebar ({explorerShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -557,7 +574,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                         </span>
                         <span className="mock-subtitle">
                           Show table of contents, tags, and note statistics
-                          (Ctrl+])
+                          ({catalogShortcut.label})
                         </span>
                       </div>
                     </div>
@@ -570,6 +587,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
                 </div>
               </div>
             )}
+            {activeTab === "shortcuts" && <ShortcutSettings />}
           </main>
         </div>
       </div>

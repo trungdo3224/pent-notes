@@ -150,6 +150,8 @@ export interface PanesSliceState {
   resetPaneSizes: (branchId?: string) => void;
 }
 
+type SettingsTab = "theme" | "fonts" | "layout" | "shortcuts";
+
 export interface UiSliceState {
   isSidebarCollapsed: boolean;
   isNavbarCollapsed: boolean;
@@ -162,7 +164,7 @@ export interface UiSliceState {
 
   isHydrated: boolean;
   isSettingsModalOpen: boolean;
-  settingsActiveTab: "theme" | "fonts" | "layout";
+  settingsActiveTab: SettingsTab;
   fontSettings: FontSettings;
   isLinkModalOpen: boolean;
   linkModalTargetMode: LinkModalTargetMode;
@@ -186,9 +188,9 @@ export interface UiSliceState {
   openSessionModal: () => void;
   closeSessionModal: () => void;
   setSessionName: (name: string) => void;
-  openSettingsModal: (tab?: "theme" | "fonts" | "layout") => void;
+  openSettingsModal: (tab?: SettingsTab) => void;
   closeSettingsModal: () => void;
-  setSettingsActiveTab: (tab: "theme" | "fonts" | "layout") => void;
+  setSettingsActiveTab: (tab: SettingsTab) => void;
   updateFontSettings: (updates: Partial<FontSettings>) => void;
   resetFontSettings: () => void;
   clearPendingRenameFolder: () => void;
