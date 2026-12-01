@@ -127,6 +127,7 @@ describe("fsService", () => {
       path.join(folder.folderPath!, "RenamedNote.md"),
     );
     expect(path.basename(renamedPath)).toBe("RenamedNote.md");
+    await expect(resolveLocalMediaPath(renamedPath)).resolves.toBeNull();
 
     await deletePath(renamedPath);
     await expect(readFile(renamedPath)).rejects.toThrow();
@@ -151,6 +152,21 @@ describe("sessionService", () => {
     process.chdir(origCwd);
     await fs.rm(sessionTmpRoot, { recursive: true, force: true });
   });
+
+  it.each(["invalid/path", "notes draft", "NUL"])(
+    "rejects invalid workspace session IDs (%s)",
+    async (id) => {
+      await expect(sessionService.getOrSeedSession(id)).rejects.toThrow(
+        "Invalid workspace session ID.",
+      );
+      await expect(sessionService.saveSession(id, "Invalid")).rejects.toThrow(
+        "Invalid workspace session ID.",
+      );
+      await expect(sessionService.deleteSession(id)).rejects.toThrow(
+        "Invalid workspace session ID.",
+      );
+    },
+  );
 
   it("seeds default session, saves workspace payloads with folder/note counts, clones, and protects last session", async () => {
     await sessionService.ensureSessionsDir();

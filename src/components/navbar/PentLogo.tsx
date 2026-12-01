@@ -32,7 +32,7 @@ export const PentLogo: React.FC<PentLogoProps> = ({
       height={size}
       className={className}
       fill="none"
-      aria-label="PentNotes Logo"
+      aria-label="VelMD logo"
       role="img"
     >
       <defs>

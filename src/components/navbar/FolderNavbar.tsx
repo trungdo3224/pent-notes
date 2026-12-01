@@ -637,7 +637,7 @@ export const FolderNavbar: React.FC<FolderNavbarProps> = ({ onOpenSearch }) => {
         <div className="navbar-top-row">
           <div className="navbar-brand">
             <PentLogo size={18} className="navbar-brand-icon" />
-            <span className="navbar-brand-title">PentNotes</span>
+            <span className="navbar-brand-title">VelMD</span>
 
             <SessionPillButton
               sessionName={currentSessionName}

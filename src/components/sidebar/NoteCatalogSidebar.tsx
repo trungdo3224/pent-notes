@@ -55,7 +55,10 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
   const width = useNotesStore(
     (s) => s.rightSidebarWidth ?? DEFAULT_RIGHT_SIDEBAR_WIDTH,
   );
-  const activeTab = useNotesStore((s) => s.rightSidebarTab ?? "outline");
+  const storeEdition = import.meta.env.VITE_PENTNOTES_STORE === "1";
+  const selectedTab = useNotesStore((s) => s.rightSidebarTab ?? "outline");
+  const activeTab =
+    storeEdition && selectedTab === "chat" ? "outline" : selectedTab;
   const isSplitViewActive = useNotesStore((s) => s.isSplitViewActive);
   const paneLayout = useNotesStore((s) => s.paneLayout);
   const activePaneId = useNotesStore((s) => s.activePaneId);
@@ -368,24 +371,26 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
           <span>Info</span>
         </button>
 
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === "chat"}
-          className={`catalog-tab-btn ${activeTab === "chat" ? "is-active" : ""}`}
-          onClick={() => setRightSidebarTab("chat")}
-          title="LLM Assistant"
-        >
-          <MessageSquareText size={13} strokeWidth={1.8} />
-          <span>Chat</span>
-        </button>
+        {!storeEdition && (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "chat"}
+            className={`catalog-tab-btn ${activeTab === "chat" ? "is-active" : ""}`}
+            onClick={() => setRightSidebarTab("chat")}
+            title="LLM Assistant"
+          >
+            <MessageSquareText size={13} strokeWidth={1.8} />
+            <span>Chat</span>
+          </button>
+        )}
       </div>
 
       {/* Content Area */}
       <div
         className={`catalog-content ${activeTab === "chat" ? "is-chat-tab" : ""}`}
       >
-        {activeTab === "chat" ? (
+        {!storeEdition && activeTab === "chat" ? (
           <OllamaChatbox note={note} noteContent={noteContent} />
         ) : !note ? (
           <div className="catalog-empty-state">

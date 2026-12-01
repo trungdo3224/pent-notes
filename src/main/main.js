@@ -1,4 +1,12 @@
-import { app, BrowserWindow, protocol, net, ipcMain, shell } from "electron";
+import {
+  app,
+  BrowserWindow,
+  protocol,
+  net,
+  ipcMain,
+  session,
+  shell,
+} from "electron";
 import { join } from "path";
 import { existsSync } from "fs";
 import { pathToFileURL } from "url";
@@ -16,7 +24,6 @@ protocol.registerSchemesAsPrivileged([
       secure: true,
       supportFetchAPI: true,
       stream: true,
-      bypassCSP: true,
     },
   },
 ]);
@@ -31,6 +38,7 @@ function registerAbortableStreamIpc({
   const activeStreams = new Map();
 
   ipcMain.on(startChannel, (event, payload) => {
+    if (!isTrustedRenderer(event)) return;
     const { reqId } = payload;
     if (activeStreams.has(reqId)) {
       activeStreams.get(reqId)();
@@ -46,7 +54,8 @@ function registerAbortableStreamIpc({
     activeStreams.set(reqId, abort);
   });
 
-  ipcMain.on(abortChannel, (_, { reqId }) => {
+  ipcMain.on(abortChannel, (event, { reqId }) => {
+    if (!isTrustedRenderer(event)) return;
     const abort = activeStreams.get(reqId);
     if (abort) {
       abort();
@@ -55,41 +64,49 @@ function registerAbortableStreamIpc({
   });
 }
 
+function handleTrustedIpc(channel, handler) {
+  ipcMain.handle(channel, (event, ...args) => {
+    if (!isTrustedRenderer(event))
+      throw new Error("Untrusted renderer request.");
+    return handler(event, ...args);
+  });
+}
+
 function registerIpcHandlers() {
   // Filesystem handlers
-  ipcMain.handle("fs:scan", async (_, folderPath) => {
+  handleTrustedIpc("fs:scan", async (_, folderPath) => {
     return await fsService.scanFolder(folderPath);
   });
 
-  ipcMain.handle("fs:write-file", async (_, filePath, content) => {
+  handleTrustedIpc("fs:write-file", async (_, filePath, content) => {
     return await fsService.writeFile(filePath, content);
   });
 
-  ipcMain.handle("fs:create-file", async (_, parentPath, name, content) => {
+  handleTrustedIpc("fs:create-file", async (_, parentPath, name, content) => {
     return await fsService.createFile(parentPath, name, content);
   });
 
-  ipcMain.handle("fs:create-folder", async (_, parentPath, name) => {
+  handleTrustedIpc("fs:create-folder", async (_, parentPath, name) => {
     return await fsService.createFolder(parentPath, name);
   });
 
-  ipcMain.handle("fs:rename", async (_, oldPath, newPath) => {
+  handleTrustedIpc("fs:rename", async (_, oldPath, newPath) => {
     return await fsService.renamePath(oldPath, newPath);
   });
 
-  ipcMain.handle("fs:delete", async (_, targetPath) => {
+  handleTrustedIpc("fs:delete", async (_, targetPath) => {
     return await fsService.deletePath(targetPath);
   });
 
-  ipcMain.handle("fs:read-file", async (_, filePath) => {
+  handleTrustedIpc("fs:read-file", async (_, filePath) => {
     return await fsService.readFile(filePath);
   });
 
-  ipcMain.handle("fs:read-dir", async (_, dirPath) => {
+  handleTrustedIpc("fs:read-dir", async (_, dirPath) => {
     return await fsService.readDirectoryShallow(dirPath);
   });
 
-  ipcMain.handle(
+  handleTrustedIpc(
     "fs:save-image",
     async (_, parentDir, fileName, base64Data) => {
       return await fsService.saveImage(parentDir, fileName, base64Data);
@@ -97,27 +114,27 @@ function registerIpcHandlers() {
   );
 
   // Sessions handlers
-  ipcMain.handle("sessions:list", async () => {
+  handleTrustedIpc("sessions:list", async () => {
     return await sessionService.listAllSessions();
   });
 
-  ipcMain.handle("sessions:get", async (_, sessionId) => {
+  handleTrustedIpc("sessions:get", async (_, sessionId) => {
     return await sessionService.getOrSeedSession(sessionId);
   });
 
-  ipcMain.handle("sessions:create", async (_, { name, cloneFromId } = {}) => {
+  handleTrustedIpc("sessions:create", async (_, { name, cloneFromId } = {}) => {
     return await sessionService.createSession(name, cloneFromId);
   });
 
-  ipcMain.handle("sessions:save", async (_, sessionId, name, payload) => {
+  handleTrustedIpc("sessions:save", async (_, sessionId, name, payload) => {
     return await sessionService.saveSession(sessionId, name, payload);
   });
 
-  ipcMain.handle("sessions:delete", async (_, sessionId) => {
+  handleTrustedIpc("sessions:delete", async (_, sessionId) => {
     return await sessionService.deleteSession(sessionId);
   });
 
-  ipcMain.handle("sessions:open-window", async (_, sessionId) => {
+  handleTrustedIpc("sessions:open-window", async (_, sessionId) => {
     let targetId =
       typeof sessionId === "string" && sessionId.trim()
         ? sessionId.trim()
@@ -131,11 +148,11 @@ function registerIpcHandlers() {
   });
 
   // Native Dialog handlers
-  ipcMain.handle("dialog:select-folder", async (event) => {
+  handleTrustedIpc("dialog:select-folder", async (event) => {
     return await dialogService.selectFolder(event.sender);
   });
 
-  ipcMain.handle("window:setTitleBarOverlay", (event, options) => {
+  handleTrustedIpc("window:setTitleBarOverlay", (event, options) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     if (win && typeof win.setTitleBarOverlay === "function") {
       try {
@@ -148,12 +165,14 @@ function registerIpcHandlers() {
     return false;
   });
 
+  if (import.meta.env.VITE_PENTNOTES_STORE === "1") return;
+
   // Ollama AI Assistant handlers
-  ipcMain.handle("ollama:list-models", async (_, host) => {
+  handleTrustedIpc("ollama:list-models", async (_, host) => {
     return await ollamaService.listModels(host);
   });
 
-  ipcMain.handle(
+  handleTrustedIpc(
     "ollama:search-web",
     async (_, { query, apiKey, maxResults } = {}) => {
       return await ollamaService.searchWeb(query, { apiKey, maxResults });
@@ -204,21 +223,48 @@ function getAppIconPath() {
   return undefined;
 }
 
+function rendererUrl() {
+  if (!app.isPackaged && process.env.ELECTRON_RENDERER_URL) {
+    return new URL(process.env.ELECTRON_RENDERER_URL);
+  }
+  return pathToFileURL(join(__dirname, "../renderer/index.html"));
+}
+
 function isInternalAppUrl(targetUrl) {
-  if (targetUrl.startsWith("file://")) {
-    return true;
+  try {
+    const target = new URL(targetUrl);
+    const renderer = rendererUrl();
+    return (
+      target.protocol === renderer.protocol &&
+      target.host === renderer.host &&
+      target.pathname === renderer.pathname
+    );
+  } catch {
+    return false;
   }
-  if (process.env.ELECTRON_RENDERER_URL) {
-    try {
-      return (
-        new URL(targetUrl).origin ===
-        new URL(process.env.ELECTRON_RENDERER_URL).origin
-      );
-    } catch {
-      return false;
-    }
+}
+
+function isTrustedRenderer(event) {
+  const frame = event.senderFrame;
+  return Boolean(
+    frame &&
+    frame === event.sender.mainFrame &&
+    BrowserWindow.fromWebContents(event.sender) &&
+    isInternalAppUrl(frame.url),
+  );
+}
+
+function openWebLink(targetUrl) {
+  const { protocol, username, password } = new URL(targetUrl);
+  if (
+    (protocol === "https:" || protocol === "http:") &&
+    !username &&
+    !password
+  ) {
+    void shell.openExternal(targetUrl).catch((error) => {
+      console.error("Could not open web link:", error.message);
+    });
   }
-  return false;
 }
 
 function createWindow(sessionId) {
@@ -231,7 +277,7 @@ function createWindow(sessionId) {
     height: 850,
     minWidth: 800,
     minHeight: 600,
-    title: "PentNotes",
+    title: "VelMD",
     ...(appIcon ? { icon: appIcon } : {}),
     autoHideMenuBar: true,
     ...(isWindows || isMac
@@ -254,8 +300,8 @@ function createWindow(sessionId) {
         }
       : {}),
     webPreferences: {
-      preload: join(__dirname, "../preload/index.mjs"),
-      sandbox: false,
+      preload: join(__dirname, "../preload/index.cjs"),
+      sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
     },
@@ -279,13 +325,18 @@ function createWindow(sessionId) {
       }
       return { action: "deny" };
     }
-    if (
-      details.url.startsWith("http://") ||
-      details.url.startsWith("https://")
-    ) {
-      shell.openExternal(details.url);
-    }
+    openWebLink(details.url);
     return { action: "deny" };
+  });
+
+  mainWindow.webContents.on("will-navigate", (event) => {
+    if (isInternalAppUrl(event.url)) return;
+    event.preventDefault();
+    openWebLink(event.url);
+  });
+  mainWindow.webContents.on("will-redirect", (event) => {
+    if (event.isMainFrame && !isInternalAppUrl(event.url))
+      event.preventDefault();
   });
 
   mainWindow.webContents.on(
@@ -304,26 +355,23 @@ function createWindow(sessionId) {
   );
 
   // In development, load the Vite dev server URL automatically injected by electron-vite
-  if (process.env.ELECTRON_RENDERER_URL) {
-    const targetUrl = new URL(process.env.ELECTRON_RENDERER_URL);
-    if (sessionId) {
-      targetUrl.searchParams.set("session", sessionId);
-    }
-    mainWindow.loadURL(targetUrl.toString());
-  } else {
-    // In production, load the built HTML
-    mainWindow.loadFile(
-      join(__dirname, "../renderer/index.html"),
-      sessionId ? { query: { session: sessionId } } : undefined,
-    );
-  }
+  const targetUrl = rendererUrl();
+  if (sessionId) targetUrl.searchParams.set("session", sessionId);
+  void mainWindow.loadURL(targetUrl.href);
 }
 
-// RFC-042 Pillar 4: Chromium process optimization
-app.commandLine.appendSwitch("disable-site-isolation-trials");
-app.commandLine.appendSwitch("renderer-process-limit", "2");
 app.commandLine.appendSwitch("disable-breakpad");
 app.commandLine.appendSwitch("disable-component-update");
+
+if (app.isPackaged && !app.commandLine.hasSwitch("user-data-dir")) {
+  const legacyProfile = join(app.getPath("appData"), "PentNotes");
+  if (
+    !existsSync(join(app.getPath("userData"), "data")) &&
+    existsSync(join(legacyProfile, "data"))
+  ) {
+    app.setPath("userData", legacyProfile);
+  }
+}
 
 app.whenReady().then(() => {
   if (app.isPackaged && !process.env.PENTNOTES_DATA_DIR) {
@@ -334,10 +382,31 @@ app.whenReady().then(() => {
     app.setAppUserModelId("com.pentnotes.app");
   }
 
+  const canWriteClipboard = (contents, permission, url) =>
+    permission === "clipboard-sanitized-write" &&
+    Boolean(contents && BrowserWindow.fromWebContents(contents)) &&
+    isInternalAppUrl(url);
+  session.defaultSession.setPermissionCheckHandler(
+    (contents, permission, origin, details) =>
+      details.isMainFrame &&
+      canWriteClipboard(contents, permission, details.requestingUrl ?? origin),
+  );
+  session.defaultSession.setPermissionRequestHandler(
+    (contents, permission, respond, details) => {
+      respond(
+        details.isMainFrame &&
+          canWriteClipboard(contents, permission, details.requestingUrl),
+      );
+    },
+  );
+
   // Register custom protocol for local raw files (PDFs, images)
   protocol.handle("pent-file", async (request) => {
     try {
       const parsedUrl = new URL(request.url);
+      if (parsedUrl.host !== "stream") {
+        return new Response("Unknown media endpoint", { status: 404 });
+      }
       const filePath = parsedUrl.searchParams.get("path");
       if (!filePath) {
         return new Response("Missing file path", { status: 400 });
@@ -346,7 +415,16 @@ app.whenReady().then(() => {
       if (!resolvedPath) {
         return new Response("File not found", { status: 404 });
       }
-      return net.fetch(pathToFileURL(resolvedPath).toString());
+      const media = await net.fetch(pathToFileURL(resolvedPath).href);
+      const headers = new Headers(media.headers);
+      headers.set("X-Content-Type-Options", "nosniff");
+      if (/\.svg$/i.test(resolvedPath)) {
+        headers.set(
+          "Content-Security-Policy",
+          "default-src 'none'; style-src 'unsafe-inline'",
+        );
+      }
+      return new Response(media.body, { status: media.status, headers });
     } catch (err) {
       return new Response(
         err instanceof Error ? err.message : "Failed to load file",

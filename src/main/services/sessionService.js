@@ -21,6 +21,17 @@ function getSessionsDir() {
   return path.join(getDataDir(), "sessions");
 }
 
+function getSessionFile(sessionId) {
+  if (
+    typeof sessionId !== "string" ||
+    !/^[a-z0-9_-]{1,128}$/i.test(sessionId) ||
+    /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])$/i.test(sessionId)
+  ) {
+    throw new Error("Invalid workspace session ID.");
+  }
+  return path.join(getSessionsDir(), `${sessionId}.json`);
+}
+
 function makeSessionId() {
   return `session-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 }
@@ -135,11 +146,9 @@ export async function listAllSessions() {
 }
 
 export async function readSessionPayloadIfExists(sessionId) {
+  const filePath = getSessionFile(sessionId);
   try {
-    const raw = await fs.readFile(
-      path.join(getSessionsDir(), `${sessionId}.json`),
-      "utf-8",
-    );
+    const raw = await fs.readFile(filePath, "utf-8");
     const data = JSON.parse(raw);
     return typeof data.payload === "string" ? data.payload : null;
   } catch {
@@ -149,7 +158,7 @@ export async function readSessionPayloadIfExists(sessionId) {
 
 export async function getOrSeedSession(sessionId, suggestedName, cloneFromId) {
   await ensureSessionsDir();
-  const filePath = path.join(getSessionsDir(), `${sessionId}.json`);
+  const filePath = getSessionFile(sessionId);
   try {
     const raw = await fs.readFile(filePath, "utf-8");
     return JSON.parse(raw);
@@ -195,7 +204,7 @@ export async function createSession(suggestedName, cloneFromId) {
 
 export async function saveSession(sessionId, name, payload) {
   await ensureSessionsDir();
-  const sessionPath = path.join(getSessionsDir(), `${sessionId}.json`);
+  const sessionPath = getSessionFile(sessionId);
 
   let existing = null;
   try {
@@ -259,11 +268,11 @@ export async function saveSession(sessionId, name, payload) {
 }
 
 export async function deleteSession(sessionId) {
+  const sessionPath = getSessionFile(sessionId);
   const list = await listAllSessions();
   if (list.length <= 1) {
     throw new Error("Cannot delete the only remaining session.");
   }
-  const sessionPath = path.join(getSessionsDir(), `${sessionId}.json`);
   await fs.unlink(sessionPath).catch(() => {});
   return { ok: true };
 }

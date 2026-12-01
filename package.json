@@ -1,13 +1,23 @@
 {
-  "name": "pent-notes",
+  "name": "velmd",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
+  "description": "Local Markdown workspace with split panes and document viewing.",
+  "author": "trungdo3224",
+  "license": "MIT",
   "type": "module",
   "main": "./out/main/main.js",
   "build": {
     "appId": "com.pentnotes.app",
-    "productName": "PentNotes",
-    "files": ["out/main/**", "out/preload/**", "out/renderer/**"],
+    "productName": "VelMD",
+    "files": [
+      "out/main/**",
+      "out/preload/**",
+      "out/renderer/**",
+      "LICENSE",
+      "PRIVACY.md"
+    ],
+    "afterPack": "./scripts/verify-package.cjs",
     "directories": {
       "buildResources": "resources"
     },
@@ -28,6 +38,7 @@
     "build:electron": "electron-vite build",
     "preview:electron": "electron-vite preview",
     "package": "electron-vite build && electron-builder --win",
+    "package:store": "node scripts/package-store.mjs",
     "start": "electron-vite dev",
     "test": "tsc -b && eslint src && vitest run",
     "test:unit": "vitest run",
@@ -65,19 +76,25 @@
     "zustand": "^5.0.16"
   },
   "devDependencies": {
+    "@electron/asar": "3.4.1",
+    "@microsoft/winappcli": "0.8.0",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.3",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
-    "electron": "^41.7.1",
+    "electron": "45.5.0",
     "electron-builder": "^26.18.0",
     "electron-vite": "^6.0.0",
     "eslint": "^10.14.0",
     "eslint-plugin-unused-imports": "^4.4.1",
     "husky": "^9.1.7",
+    "jsdom": "29.1.1",
     "lint-staged": "^16.4.0",
     "prettier": "^3.9.10",
     "ts-prune": "^0.10.3",
     "typescript": "^5.6.3",
-    "vite": "^6.0.5"
+    "vite": "^6.0.5",
+    "vitest": "4.1.12"
   }
 }

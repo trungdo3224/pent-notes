@@ -5,18 +5,15 @@ Use `Mod` as `Ctrl` on Windows and Linux, or `Cmd` on macOS. `Alt` is
 
 ## Workspace
 
-These are the defaults in both builds. In the Store release, the bindings are
-fixed. In the build with **Settings > Shortcuts**, the six workspace commands
-can be reassigned.
+These are the defaults. The six workspace commands can be reassigned in
+**Settings > Shortcuts**.
 
 - `Mod+K` opens or closes workspace search.
 - `Mod+N` creates a note after you select a folder.
 - `Mod+,` opens Settings.
 - `Mod+\` toggles the file explorer.
 - `Mod+]` toggles the note catalog.
-- `Mod+Shift+\` switches between the slim and expanded navbar. If this
-  shortcut fails in the Store release on a layout that sends `|` for
-  `Shift+\`, use the navbar's slim or expand button.
+- `Mod+Shift+\` switches between the slim and expanded navbar.
 
 ## Search and navigation
 
@@ -80,11 +77,9 @@ which syntax and comment commands are available.
   shortcut again to restore indentation.
 
 `Mod+]` and `Mod+Shift+\` overlap with workspace shortcuts. Use `Tab` for
-indentation, or reassign the matching workspace shortcut where available.
-In the fixed Store build, `Mod+Shift+K` can also open search, `Mod+Shift+]`
-can toggle the catalog, and `Mod+Alt+\` can toggle the explorer. Both
-builds accept `Ctrl` for workspace commands on macOS, so `Ctrl+K` and
-`Ctrl+N` can trigger those commands there too.
+indentation, or reassign the matching workspace shortcut. VelMD also
+accepts `Ctrl` for workspace commands on macOS, so `Ctrl+K` and `Ctrl+N`
+can trigger those commands there too.
 
 ### Additional macOS editor keys
 

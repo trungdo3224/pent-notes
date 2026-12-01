@@ -1,5 +1,6 @@
 import { defineConfig, externalizeDepsPlugin } from "electron-vite";
 import react from "@vitejs/plugin-react";
+import { createRequire } from "node:module";
 import { resolve } from "path";
 
 // Ensure Electron runs as a GUI application during dev/preview, even when launched from an IDE/terminal
@@ -8,7 +9,21 @@ if (
   process.argv.some((arg) => arg.includes("dev") || arg.includes("preview"))
 ) {
   delete process.env.ELECTRON_RUN_AS_NODE;
+  process.env.ELECTRON_EXEC_PATH ||= createRequire(import.meta.url)("electron");
 }
+
+const rendererPolicy = [
+  "default-src 'none'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: pent-file: https: http:",
+  "font-src 'self' data:",
+  "frame-src pent-file: data: blob:",
+  "connect-src 'self' pent-file: blob:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join("; ");
 
 export default defineConfig({
   main: {
@@ -16,6 +31,11 @@ export default defineConfig({
   },
   preload: {
     plugins: [externalizeDepsPlugin()],
+    build: {
+      rolldownOptions: {
+        output: { format: "cjs", entryFileNames: "[name].cjs" },
+      },
+    },
   },
   renderer: {
     css: {
@@ -26,7 +46,26 @@ export default defineConfig({
         "@": resolve(__dirname, "src"),
       },
     },
-    plugins: [react()],
+    plugins: [
+      react(),
+      {
+        name: "velmd-renderer-content-security-policy",
+        apply: "build",
+        transformIndexHtml: {
+          order: "pre",
+          handler: () => [
+            {
+              tag: "meta",
+              attrs: {
+                "http-equiv": "Content-Security-Policy",
+                content: rendererPolicy,
+              },
+              injectTo: "head-prepend",
+            },
+          ],
+        },
+      },
+    ],
     optimizeDeps: {
       include: [
         "react",

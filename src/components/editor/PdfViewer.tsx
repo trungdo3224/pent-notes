@@ -49,7 +49,7 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
   }, []);
 
   const pdfUrl = useMemo(() => {
-    if (pdfData) {
+    if (pdfData?.startsWith("data:application/pdf;base64,")) {
       return pdfData;
     }
     if (filePath) {
@@ -75,7 +75,7 @@ export const PdfViewer: React.FC<PdfViewerProps> = ({
   const displayFilename = formatPdfFilename(title);
 
   const handleOpenExternal = () => {
-    if (pdfData) {
+    if (pdfData?.startsWith("data:application/pdf;base64,")) {
       try {
         if (activeBlobUrlRef.current) {
           URL.revokeObjectURL(activeBlobUrlRef.current);

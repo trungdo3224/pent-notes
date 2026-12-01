@@ -312,14 +312,22 @@ export async function resolveLocalMediaPath(rawPath) {
     // Ignore malformed URI sequences
   }
 
-  for (const candidate of candidates) {
+  const localMedia = candidates.filter(
+    (candidate) =>
+      path.isAbsolute(candidate) &&
+      !/^[\\/]{2}/.test(candidate) &&
+      (/\.pdf$/i.test(candidate) || IMAGE_EXT_REGEX.test(candidate)),
+  );
+  if (!localMedia.length) return null;
+
+  for (const candidate of localMedia) {
     const resolved = path.resolve(candidate);
     if (await isExistingFile(resolved)) {
       return resolved;
     }
   }
 
-  const primaryResolved = path.resolve(candidates[candidates.length - 1]);
+  const primaryResolved = path.resolve(localMedia[localMedia.length - 1]);
   const fileName = path.basename(primaryResolved);
   if (!fileName) return null;
 

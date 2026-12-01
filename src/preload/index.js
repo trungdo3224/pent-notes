@@ -69,32 +69,34 @@ contextBridge.exposeInMainWorld("electronAPI", {
       ipcRenderer.invoke("window:setTitleBarOverlay", options),
   },
 
-  ollama: {
-    listModels: (host) => ipcRenderer.invoke("ollama:list-models", host),
-    searchWeb: (query, options) =>
-      ipcRenderer.invoke("ollama:search-web", { query, ...options }),
-    pullModel: (host, modelName, onProgress) =>
-      createStreamIpcClient({
-        prefix: "pull",
-        startChannel: "ollama:pull-start",
-        abortChannel: "ollama:pull-abort",
-        eventChannelPrefix: "ollama:pull-progress",
-        isTerminal: (progress) =>
-          progress.status === "success" ||
-          progress.status === "error" ||
-          progress.status === "aborted",
-        startArgs: { host, modelName },
-        onEvent: onProgress,
-      }),
-    chat: (host, { model, messages }, onChunk) =>
-      createStreamIpcClient({
-        prefix: "chat",
-        startChannel: "ollama:chat-start",
-        abortChannel: "ollama:chat-abort",
-        eventChannelPrefix: "ollama:chat-chunk",
-        isTerminal: (chunk) => Boolean(chunk.done || chunk.error),
-        startArgs: { host, model, messages },
-        onEvent: onChunk,
-      }),
-  },
+  ...(import.meta.env.VITE_PENTNOTES_STORE !== "1" && {
+    ollama: {
+      listModels: (host) => ipcRenderer.invoke("ollama:list-models", host),
+      searchWeb: (query, options) =>
+        ipcRenderer.invoke("ollama:search-web", { query, ...options }),
+      pullModel: (host, modelName, onProgress) =>
+        createStreamIpcClient({
+          prefix: "pull",
+          startChannel: "ollama:pull-start",
+          abortChannel: "ollama:pull-abort",
+          eventChannelPrefix: "ollama:pull-progress",
+          isTerminal: (progress) =>
+            progress.status === "success" ||
+            progress.status === "error" ||
+            progress.status === "aborted",
+          startArgs: { host, modelName },
+          onEvent: onProgress,
+        }),
+      chat: (host, { model, messages }, onChunk) =>
+        createStreamIpcClient({
+          prefix: "chat",
+          startChannel: "ollama:chat-start",
+          abortChannel: "ollama:chat-abort",
+          eventChannelPrefix: "ollama:chat-chunk",
+          isTerminal: (chunk) => Boolean(chunk.done || chunk.error),
+          startArgs: { host, model, messages },
+          onEvent: onChunk,
+        }),
+    },
+  }),
 });

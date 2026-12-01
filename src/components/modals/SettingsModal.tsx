@@ -12,6 +12,7 @@ import {
   Plus,
   RotateCcw,
   Settings,
+  Shield,
   Sun,
   Type,
   X,
@@ -46,6 +47,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
   );
   const toggleRightSidebar = useNotesStore((s) => s.toggleRightSidebar);
   const resetLayoutWidths = useNotesStore((s) => s.resetLayoutWidths);
+  const privacyUrl = import.meta.env.VITE_PENTNOTES_PRIVACY_URL;
   const navbarShortcut = useShortcutHint("navbar");
   const explorerShortcut = useShortcutHint("explorer");
   const catalogShortcut = useShortcutHint("catalog");
@@ -145,6 +147,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ onClose }) => {
               <Keyboard size={16} strokeWidth={1.8} />
               <span>Shortcuts</span>
             </button>
+            {privacyUrl?.startsWith("https://") && (
+              <a
+                className="settings-nav-item"
+                href={privacyUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Shield size={16} strokeWidth={1.8} />
+                <span>Privacy Policy</span>
+              </a>
+            )}
           </aside>
 
           {/* Right Content Panel */}

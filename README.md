@@ -2,7 +2,7 @@
 
 <img src="docs/assets/icon.png" alt="PentNotes Logo" width="96" height="96" style="border-radius: 20px;" />
 
-# PentNotes
+# VelMD
 
 **A high-performance, local-first Markdown workspace with infinite split panes, side-by-side PDF reading, and an integrated local Ollama AI assistant.**
 
@@ -22,7 +22,7 @@
 
 ## Overview
 
-**PentNotes** is crafted for developers, researchers, and technical writers who want the speed of plain text combined with the power of modern IDE workflows. Your notes remain plain `.md` files directly on your disk—giving you zero vendor lock-in, blazing performance, and complete data privacy.
+**VelMD** is a local-first Markdown workspace for developers, researchers, and technical writers. Linked notes stay in their folders. The [privacy policy](PRIVACY.md) explains how the Store edition handles local data and network requests.
 
 <br />
 
@@ -136,6 +136,11 @@ npm run preview:electron
 4. Toggle **Context** to inject your active note into the conversation, or toggle **Web Search** for live queries.
 
 ---
+
+## Microsoft Store Build
+
+Run `npm run package:store` on Windows to build the x64 MSIX into `dist/store`.
+The Store edition excludes Ollama Chat.
 
 ## Keyboard Shortcuts
 
