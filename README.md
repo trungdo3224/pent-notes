@@ -50,7 +50,7 @@ Split your workspace freely across columns and rows with synchronized outline na
   <img src="docs/screenshots/split-editor-overview.png" alt="Multi-Pane Split Editor" width="100%" style="border-radius: 8px;" />
 </p>
 
-### Instant Global Search (`Ctrl+P` / `Cmd+P`)
+### Instant Global Search (`Ctrl+K` / `Cmd+K`)
 Quickly search note titles, file contents, and paths with live snippet previews:
 <p align="center">
   <img src="docs/screenshots/search-modal.png" alt="Global Fuzzy Search" width="100%" style="border-radius: 8px;" />
