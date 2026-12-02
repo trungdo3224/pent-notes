@@ -2,8 +2,6 @@
 
 A local Markdown workspace with split panes, linked folders, and document viewing.
 
-![VelMD workspace with two notes open side by side](docs/screenshots/split-editor-overview.png)
-
 ## Recorded demo
 
 ![VelMD demo showing folder linking, Markdown notes, split panes, search, tags, themes, and keyboard shortcuts](docs/demo/velmd-walkthrough.gif)
@@ -37,15 +35,9 @@ Use **Add Existing Folder** on the empty workspace to open a folder of existing 
 
 To read two documents together, open **Split editor options**, choose **Split Right** or **Split Down**, then use **Switch file** in a pane header to choose its document.
 
-![Search results for a note title](docs/screenshots/search-modal.png)
-
 Open search with `Ctrl+K` on Windows or `Cmd+K` on macOS. Type a note title, use the arrow keys to select a result, and press Enter to open it.
 
-![Tags for the active note in the catalog sidebar](docs/screenshots/tags-catalog.png)
-
 Use the right sidebar's **Outline**, **Tags**, and **Info** tabs to navigate and inspect the active note.
-
-![VelMD theme settings](docs/screenshots/settings-modal.png)
 
 Open Settings with `Ctrl+,` on Windows or `Cmd+,` on macOS. **Theme** changes the color palette, **Fonts** adjusts typography, and **Shortcuts** contains customizable workspace bindings and an expandable editor shortcut reference. Hover over or focus toolbar buttons to see their current shortcuts. The full reference is in the [keyboard shortcuts guide](docs/KEYBOARD_SHORTCUTS.md).
 
