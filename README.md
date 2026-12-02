@@ -1,178 +1,91 @@
-<div align="center">
-
-<img src="docs/assets/icon.png" alt="PentNotes Logo" width="96" height="96" style="border-radius: 20px;" />
-
 # VelMD
 
-**A high-performance, local-first Markdown workspace with infinite split panes, side-by-side PDF reading, and an integrated local Ollama AI assistant.**
+A local Markdown workspace with split panes, linked folders, and document viewing.
 
-[![Electron](https://img.shields.io/badge/Electron-41.x-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/)
-[![React](https://img.shields.io/badge/React-18.x-61DAFB?logo=react&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![CodeMirror](https://img.shields.io/badge/CodeMirror-6.x-blueviolet)](https://codemirror.net/)
-[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![VelMD workspace with two notes open side by side](docs/screenshots/split-editor-overview.png)
 
-<br />
+## Recorded demo
 
-<img src="docs/screenshots/split-editor-overview.png" alt="PentNotes Multi-Pane Split Editor" width="100%" style="border-radius: 8px; box-shadow: 0 16px 36px rgba(0,0,0,0.5);" />
+![VelMD demo showing folder linking, Markdown notes, split panes, search, tags, themes, and keyboard shortcuts](docs/demo/velmd-walkthrough.gif)
 
-</div>
+Recorded from the Windows portable build of VelMD 1.1.1 using sample notes. The walkthrough shows adding an existing folder, opening two notes side by side, finding a note by title, browsing tags, changing the theme, and opening the shortcut reference.
 
----
+## Features
 
-## Overview
+- Link a folder on disk and browse its Markdown, code, image, and PDF files.
+- Edit Markdown with live formatting, syntax-highlighted code blocks, tables, and checklists.
+- Split the editor right or down, switch the file in each pane, and resize the panes.
+- Follow headings in Outline, browse tags, and inspect note information.
+- Connect related notes with `[[wikilinks]]` and the note picker.
+- Choose Warm Espresso, Deep Slate, or Warm Linen, and adjust fonts and sizing.
+- Customize workspace keyboard shortcuts in Settings and see current bindings in button tooltips.
 
-**VelMD** is a local-first Markdown workspace for developers, researchers, and technical writers. Linked notes stay in their folders. The [privacy policy](PRIVACY.md) explains how the Store edition handles local data and network requests.
+## Current release limitations
 
-<br />
+The current demo has confirmed data-loss issues. Use sample notes while testing.
 
-<img src="docs/assets/features-grid.svg" alt="Core Features of PentNotes" width="100%" />
+- Notes created in a VelMD workspace folder can reopen with an empty body after a reload.
+- Reloading before the linked-file autosave completes can discard the latest edit.
+- Search matches note titles, top-level folder names, and the first 140 characters of loaded content. Content in unopened linked files and nested folder names are currently missed.
+- PDFs display inline, but the PDF toolbar's **Open in Tab** action currently does nothing in the Windows app.
 
----
+These issues remain open and should be resolved before publishing the Store release.
 
-## Key Features
+## Getting started
 
-- **⚡ Recursive Split Panes & Grid Layouts**: Split your editor vertically or horizontally into arbitrary grids. Work on multiple notes side-by-side with fluid drag-and-drop resizing and independent tab groups.
-- **📝 CodeMirror 6 Markdown Engine**: Live syntax highlighting, inline tag decorations, auto-closing brackets, code blocks with language highlighting, and drag-and-drop image pasting.
-- **📄 Native PDF Viewer**: Open technical papers and documentation in a split pane right next to your active note without switching apps.
-- **🤖 Built-in Local Ollama AI**: Chat with local LLMs (e.g., Llama 3, DeepSeek, Mistral) directly in the sidebar. Includes note context awareness and web search capability.
-- **📂 Local-First Disk Linking**: Link any existing folder on your computer as a workspace. Changes made on disk sync seamlessly into PentNotes.
-- **🔗 Knowledge Graph & Note Connections**: Link notes using `[[wikilinks]]` and explore backlinks and related notes in the catalog sidebar.
-- **🎨 Minimalist Theming**: Clean dark and light themes (Cyber Cyan, Terminal Green, Flame Ember, Glacier Blue, and Solar Amber) with customizable typography and font scaling.
+Use **Add Existing Folder** on the empty workspace to open a folder of existing files. The top navigation's **+** menu also provides folder import and creation actions. Linked files stay in their original folders.
 
----
+To read two documents together, open **Split editor options**, choose **Split Right** or **Split Down**, then use **Switch file** in a pane header to choose its document.
 
-## App Walkthrough & Screenshots
+![Search results for a note title](docs/screenshots/search-modal.png)
 
-### Multi-Pane Split Editor & Table of Contents
-Split your workspace freely across columns and rows with synchronized outline navigation, word counters, and syntax-highlighted code blocks:
-<p align="center">
-  <img src="docs/screenshots/split-editor-overview.png" alt="Multi-Pane Split Editor" width="100%" style="border-radius: 8px;" />
-</p>
+Open search with `Ctrl+K` on Windows or `Cmd+K` on macOS. Type a note title, use the arrow keys to select a result, and press Enter to open it.
 
-### Instant Global Search (`Ctrl+K` / `Cmd+K`)
-Quickly search note titles, file contents, and paths with live snippet previews:
-<p align="center">
-  <img src="docs/screenshots/search-modal.png" alt="Global Fuzzy Search" width="100%" style="border-radius: 8px;" />
-</p>
+![Tags for the active note in the catalog sidebar](docs/screenshots/tags-catalog.png)
 
-### Workspace Tag Cloud & Document Metadata
-Inspect tags, jump to line references, and analyze reading statistics across all notes in the right sidebar catalog:
-<p align="center">
-  <img src="docs/screenshots/tags-catalog.png" alt="Tags Cloud and Catalog" width="100%" style="border-radius: 8px;" />
-</p>
+Use the right sidebar's **Outline**, **Tags**, and **Info** tabs to navigate and inspect the active note.
 
-### Theme & Typography Settings
-Choose from curated high-contrast dark and light minimal color atmospheres with custom font sizing:
-<p align="center">
-  <img src="docs/screenshots/settings-modal.png" alt="Theme and Settings Modal" width="100%" style="border-radius: 8px;" />
-</p>
+![VelMD theme settings](docs/screenshots/settings-modal.png)
 
----
+Open Settings with `Ctrl+,` on Windows or `Cmd+,` on macOS. **Theme** changes the color palette, **Fonts** adjusts typography, and **Shortcuts** contains customizable workspace bindings and an expandable editor shortcut reference. Hover over or focus toolbar buttons to see their current shortcuts. The full reference is in the [keyboard shortcuts guide](docs/KEYBOARD_SHORTCUTS.md).
 
-## Installation & Getting Started
+## Development
 
-### Prerequisites
+Install a current Node.js LTS release and npm, then run the following commands.
 
-- **[Node.js](https://nodejs.org/)** (v18.0.0 or later recommended)
-- **npm** (comes with Node.js)
-- *(Optional)* **[Ollama](https://ollama.com/)** running locally on port 11434 if you want to use the local AI assistant.
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/your-username/pent-notes.git
+```sh
+git clone https://github.com/trungdo3224/pent-notes.git
 cd pent-notes
-```
-
-### 2. Install Dependencies
-
-```bash
-npm install
-```
-
-### 3. Launch Development Mode
-
-Start the app in Electron development mode with Hot Module Replacement (HMR):
-
-```bash
+npm ci
 npm run dev:electron
 ```
 
-> **Tip:** You can also run the web renderer standalone in your browser using `npm run dev`.
+`npm run dev` starts the browser renderer. Use the Electron command to test native filesystem and window behavior.
 
-### 4. Build for Production
-
-Compile TypeScript and bundle the Electron main, preload, and renderer packages:
-
-```bash
+```sh
+npm test
 npm run build:electron
-```
-
-To run a preview of the production build:
-
-```bash
 npm run preview:electron
 ```
 
----
+`npm test` runs TypeScript checks, ESLint, and the test suite. The build command bundles the Electron main process, preload, and renderer. The preview command opens that build.
 
-## Usage Guide
+## Windows packages
 
-### Linking a Folder on Disk
-1. Click the **+** button in the top navigation bar or select **Link Folder to Disk**.
-2. Choose any local directory containing your `.md` notes or documents.
-3. PentNotes instantly indexes the directory into the tree explorer without copying or modifying your files.
-
-### Working with Split Panes
-- Click the **Split** menu button in any pane header to split **Vertically**, **Horizontally**, or into a **2x2 Grid**.
-- Drag tab headers between panes to reorganize your workspace.
-- Drag the divider handles between panes to fine-tune your screen space.
-
-### Using the Ollama Local AI Assistant
-1. Ensure Ollama is running (`ollama serve`).
-2. Switch to the **Chat** tab in the right sidebar.
-3. Select an installed model from the dropdown (or type a new model name like `llama3.2` to pull it).
-4. Toggle **Context** to inject your active note into the conversation, or toggle **Web Search** for live queries.
-
----
-
-## Microsoft Store Build
-
-Run `npm run package:store` on Windows to build the x64 MSIX into `dist/store`.
-The Store edition excludes Ollama Chat.
-
-## Keyboard Shortcuts
-
-Open **Settings > Shortcuts** to see, change, or reset workspace key bindings.
-Hover over or focus an action button to see its current shortcut. The
-[keyboard shortcuts guide](docs/KEYBOARD_SHORTCUTS.md) includes editor and
-context-specific keys.
-
----
-
-## Architecture
-
-The codebase follows a modular, clean Staff-engineer architecture:
-
-```text
-src/
-├── components/          # Reusable domain components
-│   ├── editor/          # CodeMirror Markdown editor & PDF viewer
-│   ├── modals/          # Link Folder, Search, Session, Settings
-│   ├── navbar/          # Top navigation bar & tabs
-│   ├── panes/           # Recursive pane layout tree & tab management
-│   └── sidebar/         # Folder tree explorer & note catalog / AI chat
-├── hooks/               # DOM, shortcut, and UI interaction hooks
-├── lib/                 # Core utilities (file system API, catalog, tree)
-├── main/                # Electron main process & IPC handlers
-├── preload/             # Secure contextBridge preload scripts
-├── store/               # Centralized Zustand application state
-└── styles/              # Design tokens and theme system
+```sh
+npm run package
+npm run package:store
 ```
 
----
+The desktop packaging command produces a Windows installer. The Store command builds the x64 MSIX in `dist/store`. Packaging produces a local artifact. Store certification and submission are separate release steps, and the current limitations listed here still require fixes.
 
-## License
+## Project structure
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+- `src/components` contains the editor, file explorer, catalog, panes, and dialogs.
+- `src/store` contains workspace state and its persistence workflows.
+- `src/lib` contains filesystem access, sessions, shortcuts, and editor utilities.
+- `src/main` and `src/preload` provide the Electron host and renderer bridge.
+- `src/themes.ts` and `src/styles` define the palettes and application styles.
+- `src/test` contains unit and integration checks.
+
+See the [privacy policy](PRIVACY.md) for local data and network behavior. VelMD is licensed under the [MIT License](LICENSE).
