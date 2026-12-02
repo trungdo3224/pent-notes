@@ -180,14 +180,14 @@ export const NoteEditor: React.FC = () => {
         <div className="editor-empty-wrapper">
           <div className="editor-empty-state">
             <div className="editor-empty-box">
-              <div className="empty-state-badge">PENT NOTES</div>
+              <div className="empty-state-badge">VelMD</div>
               <h2 className="editor-empty-title">
                 {hasActiveFolder ? "Folder is empty" : "No folder selected"}
               </h2>
               <p className="editor-empty-description">
                 {hasActiveFolder
                   ? "Create a new markdown note or import existing files from your computer to begin working in this folder."
-                  : "Choose a folder from the navigation bar above or create a new workspace folder."}
+                  : "Select a folder above, create a new workspace folder, or add one from your computer."}
               </p>
 
               <div className="empty-state-actions">
@@ -227,14 +227,24 @@ export const NoteEditor: React.FC = () => {
                     </button>
                   </>
                 ) : (
-                  <button
-                    type="button"
-                    className="empty-action-primary"
-                    onClick={createTopFolder}
-                  >
-                    <Plus size={15} strokeWidth={2} />
-                    <span>Create First Folder</span>
-                  </button>
+                  <>
+                    <button
+                      type="button"
+                      className="empty-action-primary"
+                      onClick={createTopFolder}
+                    >
+                      <Plus size={15} strokeWidth={2} />
+                      <span>Create Folder</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="empty-action-secondary"
+                      onClick={() => openLinkModal("new-tab")}
+                    >
+                      <FolderUp size={15} strokeWidth={1.8} />
+                      <span>Add Existing Folder</span>
+                    </button>
+                  </>
                 )}
               </div>
             </div>

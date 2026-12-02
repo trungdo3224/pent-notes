@@ -13,7 +13,6 @@ import { pathToFileURL } from "url";
 import * as fsService from "./services/fsService.js";
 import * as sessionService from "./services/sessionService.js";
 import * as dialogService from "./services/dialogService.js";
-import * as ollamaService from "./services/ollamaService.js";
 
 // Register custom protocol privilege before app is ready
 protocol.registerSchemesAsPrivileged([
@@ -27,42 +26,6 @@ protocol.registerSchemesAsPrivileged([
     },
   },
 ]);
-
-function registerAbortableStreamIpc({
-  startChannel,
-  abortChannel,
-  eventChannelPrefix,
-  startStream,
-  isTerminal,
-}) {
-  const activeStreams = new Map();
-
-  ipcMain.on(startChannel, (event, payload) => {
-    if (!isTrustedRenderer(event)) return;
-    const { reqId } = payload;
-    if (activeStreams.has(reqId)) {
-      activeStreams.get(reqId)();
-    }
-    const abort = startStream(payload, (chunk) => {
-      if (!event.sender.isDestroyed()) {
-        event.sender.send(`${eventChannelPrefix}:${reqId}`, chunk);
-      }
-      if (isTerminal(chunk)) {
-        activeStreams.delete(reqId);
-      }
-    });
-    activeStreams.set(reqId, abort);
-  });
-
-  ipcMain.on(abortChannel, (event, { reqId }) => {
-    if (!isTrustedRenderer(event)) return;
-    const abort = activeStreams.get(reqId);
-    if (abort) {
-      abort();
-      activeStreams.delete(reqId);
-    }
-  });
-}
 
 function handleTrustedIpc(channel, handler) {
   ipcMain.handle(channel, (event, ...args) => {
@@ -163,41 +126,6 @@ function registerIpcHandlers() {
       }
     }
     return false;
-  });
-
-  if (import.meta.env.VITE_PENTNOTES_STORE === "1") return;
-
-  // Ollama AI Assistant handlers
-  handleTrustedIpc("ollama:list-models", async (_, host) => {
-    return await ollamaService.listModels(host);
-  });
-
-  handleTrustedIpc(
-    "ollama:search-web",
-    async (_, { query, apiKey, maxResults } = {}) => {
-      return await ollamaService.searchWeb(query, { apiKey, maxResults });
-    },
-  );
-
-  registerAbortableStreamIpc({
-    startChannel: "ollama:pull-start",
-    abortChannel: "ollama:pull-abort",
-    eventChannelPrefix: "ollama:pull-progress",
-    startStream: ({ host, modelName }, send) =>
-      ollamaService.pullModel(host, modelName, send),
-    isTerminal: (progress) =>
-      progress.status === "success" ||
-      progress.status === "error" ||
-      progress.status === "aborted",
-  });
-
-  registerAbortableStreamIpc({
-    startChannel: "ollama:chat-start",
-    abortChannel: "ollama:chat-abort",
-    eventChannelPrefix: "ollama:chat-chunk",
-    startStream: ({ host, model, messages }, send) =>
-      ollamaService.chatStream(host, { model, messages }, send),
-    isTerminal: (chunk) => Boolean(chunk.done || chunk.error),
   });
 }
 

@@ -104,12 +104,6 @@ export function ShortcutReference() {
   const groups = {
     ...sections,
     ...(isMac ? { "Additional macOS editor keys": macEditorEntries } : {}),
-    ...(import.meta.env.VITE_PENTNOTES_STORE !== "1" && {
-      "Ollama Chat": [
-        ["Enter", "Send the message"],
-        ["Shift+Enter", "Insert a line break"],
-      ] satisfies ReferenceEntry[],
-    }),
   };
 
   return (

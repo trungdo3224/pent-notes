@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fsApi } from "../../lib/fsApi";
 import { getAllLeaves } from "../../lib/paneLayoutTree";
+import { workspaceStorage } from "../../lib/storage";
 import { findFolderNode, findNoteNode } from "../../lib/treeUtils";
 import { useNotesStore } from "../../store/useNotesStore";
 import { resetNotesStore } from "../testUtils";
@@ -14,6 +15,19 @@ describe("useNotesStore integration workflows", () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.restoreAllMocks();
+  });
+
+  it.each([
+    ["chat", "outline"],
+    ["tags", "tags"],
+  ])("restores the saved %s sidebar to %s", async (savedTab, expectedTab) => {
+    vi.spyOn(workspaceStorage, "getItem").mockResolvedValue(
+      JSON.stringify({ state: { rightSidebarTab: savedTab }, version: 0 }),
+    );
+
+    await useNotesStore.persist.rehydrate();
+
+    expect(useNotesStore.getState().rightSidebarTab).toBe(expectedTab);
   });
 
   it("manages top-level folders and tab groups lifecycle end-to-end", () => {

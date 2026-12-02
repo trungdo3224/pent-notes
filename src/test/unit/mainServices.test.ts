@@ -2,15 +2,7 @@
 import fs from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import {
-  afterAll,
-  afterEach,
-  beforeAll,
-  describe,
-  expect,
-  it,
-  vi,
-} from "vitest";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   createFile,
   createFolder,
@@ -23,29 +15,6 @@ import {
   scanFolder,
   writeFile,
 } from "../../main/services/fsService.js";
-import {
-  chatStream,
-  listModels,
-  pullModel,
-  searchWeb,
-} from "../../main/services/ollamaService.js";
-
-function createNdjsonStreamResponse(chunks: string[], status = 200): Response {
-  const encoder = new TextEncoder();
-  const stream = new ReadableStream<Uint8Array>({
-    start(controller) {
-      for (const chunk of chunks) {
-        controller.enqueue(encoder.encode(chunk));
-      }
-      controller.close();
-    },
-  });
-  return new Response(stream, {
-    status,
-    headers: { "Content-Type": "application/x-ndjson" },
-  });
-}
-
 describe("fsService", () => {
   let tempDir: string;
 
@@ -238,136 +207,5 @@ describe("sessionService", () => {
     await sessionService.deleteSession(firstBlank.id);
     await sessionService.deleteSession(secondBlank.id);
     await sessionService.deleteSession(cloned.id);
-  });
-});
-
-describe("ollamaService", () => {
-  const originalFetch = globalThis.fetch;
-
-  afterEach(() => {
-    globalThis.fetch = originalFetch;
-    vi.restoreAllMocks();
-  });
-
-  it("lists models and parses streamed NDJSON chunks across split boundaries", async () => {
-    globalThis.fetch = vi
-      .fn()
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({ models: [{ name: "llama3:8b", size: 1024 }] }),
-          { status: 200 },
-        ),
-      )
-      .mockResolvedValueOnce(
-        createNdjsonStreamResponse([
-          '{"message":{"role":"assistant","content":"Hel',
-          'lo"},"done":false}\n{"message":{"role":"assistant","content":" world"},"done":false}\n',
-        ]),
-      );
-
-    const models = await listModels("127.0.0.1:11434");
-    expect(models).toEqual([{ name: "llama3:8b", size: 1024 }]);
-
-    const chunks: Array<{ content?: string; done?: boolean }> = [];
-    await new Promise<void>((resolve) => {
-      chatStream(
-        "http://127.0.0.1:11434",
-        { model: "llama3:8b", messages: [{ role: "user", content: "Hi" }] },
-        (chunk) => {
-          chunks.push({
-            content: chunk.message?.content,
-            done: chunk.done,
-          });
-          if (chunk.done) resolve();
-        },
-      );
-    });
-
-    expect(
-      chunks
-        .map((c) => c.content)
-        .filter(Boolean)
-        .join(""),
-    ).toBe("Hello world");
-    expect(chunks[chunks.length - 1]?.done).toBe(true);
-  });
-
-  it("surfaces HTTP errors and stream JSON error payloads in pullModel and supports abort", async () => {
-    globalThis.fetch = vi
-      .fn()
-      .mockResolvedValueOnce(
-        createNdjsonStreamResponse([
-          '{"status":"pulling manifest"}\n',
-          '{"error":"model not found"}\n',
-        ]),
-      );
-
-    const events: Array<{ status?: string; error?: string }> = [];
-    await new Promise<void>((resolve) => {
-      pullModel("http://127.0.0.1:11434", "missing-model", (evt) => {
-        events.push(evt);
-        if (evt.status === "error" || evt.status === "success") resolve();
-      });
-    });
-
-    expect(events).toEqual([
-      { status: "pulling manifest" },
-      { status: "error", error: "model not found" },
-    ]);
-
-    globalThis.fetch = vi
-      .fn()
-      .mockImplementation((_url, init?: RequestInit) => {
-        return new Promise((_resolve, reject) => {
-          init?.signal?.addEventListener("abort", () => {
-            reject(new DOMException("Aborted", "AbortError"));
-          });
-        });
-      });
-
-    const abortedChunk = await new Promise<{
-      aborted?: boolean;
-      done?: boolean;
-    }>((resolve) => {
-      const abort = chatStream(
-        "http://127.0.0.1:11434",
-        { model: "llama3", messages: [] },
-        (chunk) => {
-          if (chunk.aborted || chunk.done) resolve(chunk);
-        },
-      );
-      abort();
-    });
-    expect(abortedChunk.aborted).toBe(true);
-    expect(abortedChunk.done).toBe(true);
-  });
-
-  it("parses Ollama web search results cleanly", async () => {
-    globalThis.fetch = vi.fn().mockResolvedValueOnce(
-      new Response(
-        JSON.stringify({
-          results: [
-            {
-              title: "CVE Advisory",
-              url: "https://example.com/advisory",
-              content: "Details here",
-            },
-          ],
-        }),
-        { status: 200 },
-      ),
-    );
-
-    const results = await searchWeb("CVE example", {
-      apiKey: "test-key",
-      maxResults: 3,
-    });
-    expect(results).toEqual([
-      {
-        title: "CVE Advisory",
-        url: "https://example.com/advisory",
-        snippet: "Details here",
-      },
-    ]);
   });
 });

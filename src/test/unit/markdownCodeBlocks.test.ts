@@ -4,7 +4,6 @@ import { EditorState } from "@codemirror/state";
 import { EditorView } from "@codemirror/view";
 import { GFM } from "@lezer/markdown";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { splitChatMarkdownBlocks } from "../../components/OllamaChatbox";
 import {
   extractHeadings,
   extractTags,
@@ -372,36 +371,6 @@ describe("Markdown viewer code-block handling", () => {
     const realHeadingPos = scrollView.state.doc.line(5).from;
     expect(domAtPosSpy).toHaveBeenCalledWith(realHeadingPos);
     scrollView.destroy();
-  });
-
-  it("preserves untagged chat code block first lines, indentation, tilde fences, and 4-backtick fences", () => {
-    const untagged = splitChatMarkdownBlocks(
-      "Run these commands:\n```\nwhoami\nid\n```\nDone",
-    );
-    expect(untagged).toEqual([
-      { kind: "text", text: "Run these commands:" },
-      { kind: "code", lang: "", code: "whoami\nid" },
-      { kind: "text", text: "Done" },
-    ]);
-
-    const indentedWithMeta = splitChatMarkdownBlocks(
-      "```python title='example'\n    def greet():\n        return 'hi'\n```",
-    );
-    expect(indentedWithMeta).toEqual([
-      {
-        kind: "code",
-        lang: "python",
-        code: "    def greet():\n        return 'hi'",
-      },
-    ]);
-
-    const nestedAndTilde = splitChatMarkdownBlocks(
-      "````markdown\n```js\nconst a = 1;\n```\n````\n~~~\necho ok\n~~~",
-    );
-    expect(nestedAndTilde).toEqual([
-      { kind: "code", lang: "markdown", code: "```js\nconst a = 1;\n```" },
-      { kind: "code", lang: "", code: "echo ok" },
-    ]);
   });
 
   it("avoids unmeasured vertical line margins and keeps TableWidget/ImageWidget heights synced", () => {

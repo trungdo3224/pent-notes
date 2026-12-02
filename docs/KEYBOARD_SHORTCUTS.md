@@ -92,14 +92,12 @@ can trigger those commands there too.
 - `Ctrl+O` splits the line, `Ctrl+T` transposes characters, and `Ctrl+V`
   moves down by a page.
 
-## Editable Markdown tables and chat
+## Editable Markdown tables
 
 - In an editable table, `Tab` moves to the next cell and adds a row when you
   leave the last cell. `Shift+Tab` moves to the previous cell.
 - `Enter` moves down in the same column, adding a row when needed.
   `Shift+Enter` inserts a line break inside the cell.
-- In builds with Ollama Chat, `Enter` sends the message and `Shift+Enter`
-  adds a line break. Chat is available in the direct desktop build.
 
 ## Change or reset workspace shortcuts
 

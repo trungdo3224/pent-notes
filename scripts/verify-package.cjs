@@ -42,17 +42,15 @@ module.exports = ({ appOutDir, electronPlatformName, packager }) => {
     if (!entries.includes(name))
       throw new Error(`Missing packaged file: ${name}`);
   }
-  if (process.env.VITE_PENTNOTES_STORE === "1") {
-    for (const name of entries.filter((entry) =>
-      /^out\/.*\.[cm]?js$/.test(entry),
-    )) {
-      if (
-        CHAT_MARKERS.test(
-          asar.extractFile(archive, path.normalize(name)).toString(),
-        )
-      ) {
-        throw new Error(`Chat code was included in the Store build: ${name}`);
-      }
+  for (const name of entries.filter((entry) =>
+    /^out\/.*\.[cm]?js$/.test(entry),
+  )) {
+    if (
+      CHAT_MARKERS.test(
+        asar.extractFile(archive, path.normalize(name)).toString(),
+      )
+    ) {
+      throw new Error(`Chat code was included in the build: ${name}`);
     }
   }
   console.log("Verified application archive contents.");

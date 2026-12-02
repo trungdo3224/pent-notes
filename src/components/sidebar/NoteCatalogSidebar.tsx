@@ -2,7 +2,6 @@ import { ShortcutTooltip } from "../shared/ShortcutTooltip";
 import React, { useEffect, useMemo, useState } from "react";
 import {
   BookOpen,
-  MessageSquareText,
   ChevronDown,
   ChevronRight,
   ChevronsDownUp,
@@ -38,8 +37,6 @@ import {
   useNotesStore,
 } from "../../store/useNotesStore";
 
-import { OllamaChatbox } from "../OllamaChatbox";
-
 interface NoteCatalogSidebarProps {
   onOpenSearchWithQuery?: (query: string) => void;
 }
@@ -55,10 +52,7 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
   const width = useNotesStore(
     (s) => s.rightSidebarWidth ?? DEFAULT_RIGHT_SIDEBAR_WIDTH,
   );
-  const storeEdition = import.meta.env.VITE_PENTNOTES_STORE === "1";
-  const selectedTab = useNotesStore((s) => s.rightSidebarTab ?? "outline");
-  const activeTab =
-    storeEdition && selectedTab === "chat" ? "outline" : selectedTab;
+  const activeTab = useNotesStore((s) => s.rightSidebarTab);
   const isSplitViewActive = useNotesStore((s) => s.isSplitViewActive);
   const paneLayout = useNotesStore((s) => s.paneLayout);
   const activePaneId = useNotesStore((s) => s.activePaneId);
@@ -370,29 +364,11 @@ export const NoteCatalogSidebar: React.FC<NoteCatalogSidebarProps> = ({
           <Info size={13} strokeWidth={1.8} />
           <span>Info</span>
         </button>
-
-        {!storeEdition && (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === "chat"}
-            className={`catalog-tab-btn ${activeTab === "chat" ? "is-active" : ""}`}
-            onClick={() => setRightSidebarTab("chat")}
-            title="LLM Assistant"
-          >
-            <MessageSquareText size={13} strokeWidth={1.8} />
-            <span>Chat</span>
-          </button>
-        )}
       </div>
 
       {/* Content Area */}
-      <div
-        className={`catalog-content ${activeTab === "chat" ? "is-chat-tab" : ""}`}
-      >
-        {!storeEdition && activeTab === "chat" ? (
-          <OllamaChatbox note={note} noteContent={noteContent} />
-        ) : !note ? (
+      <div className="catalog-content">
+        {!note ? (
           <div className="catalog-empty-state">
             <BookOpen
               size={24}

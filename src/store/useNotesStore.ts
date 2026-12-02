@@ -80,6 +80,13 @@ export const useNotesStore = create<NotesState>()(
       }),
       onRehydrateStorage: () => (state) => {
         if (state) {
+          if (
+            state.rightSidebarTab !== "outline" &&
+            state.rightSidebarTab !== "tags" &&
+            state.rightSidebarTab !== "info"
+          ) {
+            state.rightSidebarTab = "outline";
+          }
           if (state.theme) {
             applyTheme(state.theme);
             saveTheme(state.theme);

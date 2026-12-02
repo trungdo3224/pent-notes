@@ -35,7 +35,6 @@ const options = {
   stdio: "inherit",
   env: {
     ...process.env,
-    VITE_PENTNOTES_STORE: "1",
     VITE_PENTNOTES_PRIVACY_URL: privacyUrl,
     WINAPP_CLI_TELEMETRY_OPTOUT: "1",
   },

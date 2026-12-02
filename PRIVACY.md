@@ -12,7 +12,7 @@ no cloud sync, account, or app analytics.
 When a note displays a remote image, the host can receive standard request
 information such as your IP address. You can remove the image link or use a
 local image to avoid the request. When you follow an external link, your
-browser connects to the destination. The Store edition excludes Ollama Chat.
+browser connects to the destination.
 Microsoft handles Store downloads, updates, and account information under
 its own privacy policy.
 

@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NoteEditor } from "../../components/editor/NoteEditor";
+import { LinkFolderModal } from "../../components/modals/LinkFolderModal";
 import { SessionModal } from "../../components/modals/SessionModal";
 import { FolderNavbar } from "../../components/navbar/FolderNavbar";
 import { FolderExplorer } from "../../components/sidebar/FolderExplorer";
@@ -206,6 +207,28 @@ describe("UI component integration with useNotesStore", () => {
         .folders[0].items.find((n) => n.id === "sub-1");
       expect(sub?.type === "folder" ? sub.children.length : 0).toBe(3);
     });
+  });
+
+  it("lets users add or create a folder from the unselected editor", () => {
+    render(
+      <>
+        <NoteEditor />
+        <LinkFolderModal />
+      </>,
+    );
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "Add Existing Folder" }),
+    );
+    expect(
+      screen.getByRole("dialog", { name: "Add Folder" }),
+    ).toBeInTheDocument();
+    expect(useNotesStore.getState().linkModalTargetMode).toBe("new-tab");
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Create Folder" }));
+    const { folders, selectedFolderId } = useNotesStore.getState();
+    expect(folders.map((folder) => folder.id)).toEqual([selectedFolderId]);
   });
 
   it("renders NoteEditor single view & PaneSplitTree multi-pane view with breadcrumbs, links, and switcher", async () => {
