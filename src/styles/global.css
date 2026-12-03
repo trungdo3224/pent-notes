@@ -145,6 +145,10 @@ a:focus-visible,
   -webkit-app-region: drag;
 }
 
+.app-is-electron .navbar:has(.plus-dropdown-menu) {
+  -webkit-app-region: no-drag;
+}
+
 .app-is-electron .navbar button,
 .app-is-electron .navbar input,
 .app-is-electron .navbar a,
